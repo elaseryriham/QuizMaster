@@ -1,0 +1,4 @@
+.head{display:flex;gap:1.5rem;align-items:center;flex-wrap:wrap}.av{width:110px;height:110px;border-radius:50%;background:var(--grad);color:#fff;display:grid;place-items:center;font:700 2rem inherit;overflow:hidden;img{width:100%;height:100%;object-fit:cover}}
+.who{flex:1;min-width:220px;display:flex;flex-direction:column;gap:.3rem;h2{margin:0}small{color:var(--muted)}}.bar{height:10px;background:var(--border);border-radius:9px;i{display:block;height:100%;background:var(--grad);border-radius:9px}}
+.btns{display:flex;gap:.6rem;margin-top:.5rem}.stats{display:grid;grid-template-columns:repeat(auto-fit,minmax(110px,1fr));gap:.8rem;margin:1rem 0;text-align:center;font-weight:700}
+.chip{display:inline-block;margin:.3rem;padding:.4rem .9rem;border-radius:99px;background:rgba(37,99,235,.12)}.row{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:.8rem}form,.card+.card{margin-top:1rem}

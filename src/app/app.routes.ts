@@ -1,0 +1,23 @@
+import{Routes}from'@angular/router';
+import{authGuard}from'./core/guards/auth.guard';import{guestGuard}from'./core/guards/guest.guard';
+export const routes:Routes=[
+ {path:'',pathMatch:'full',loadComponent:()=>import('./features/accueil/accueil.component').then(m=>m.AccueilComponent)},
+ {path:'',canActivate:[guestGuard],loadComponent:()=>import('./layout/auth-layout/auth-layout.component').then(m=>m.AuthLayoutComponent),loadChildren:()=>import('./features/authentification/auth.routes').then(m=>m.AUTH_ROUTES)},
+ {path:'',canActivate:[authGuard],loadComponent:()=>import('./layout/main-layout/main-layout.component').then(m=>m.MainLayoutComponent),children:[
+  {path:'catalogue',loadComponent:()=>import('./features/catalogue/catalogue.component').then(m=>m.CatalogueComponent)},
+  {path:'resultats/:id',loadComponent:()=>import('./features/resultats/resultats.component').then(m=>m.ResultatsComponent)},
+  {path:'categories',loadComponent:()=>import('./features/categories/categories.component').then(m=>m.CategoriesComponent)},
+  {path:'classement',loadComponent:()=>import('./features/classement/classement.component').then(m=>m.ClassementComponent)},
+  {path:'recompenses',loadComponent:()=>import('./features/recompenses/recompenses.component').then(m=>m.RecompensesComponent)},
+  {path:'historique',loadComponent:()=>import('./features/historique/historique.component').then(m=>m.HistoriqueComponent)},
+  {path:'creer-quiz',loadComponent:()=>import('./features/creer-quiz/creer-quiz.component').then(m=>m.CreerQuizComponent)},
+  {path:'mes-quiz',loadComponent:()=>import('./features/mes-quiz/mes-quiz.component').then(m=>m.MesQuizComponent)},
+  {path:'import-export',loadComponent:()=>import('./features/import-export/import-export.component').then(m=>m.ImportExportComponent)},
+  {path:'profil',loadComponent:()=>import('./features/profil/profil.component').then(m=>m.ProfilComponent)},
+  {path:'statistiques',loadComponent:()=>import('./features/statistiques/statistiques.component').then(m=>m.StatistiquesComponent)},
+  {path:'live-quiz',loadComponent:()=>import('./features/live-quiz/live-quiz.component').then(m=>m.LiveQuizComponent)},
+  {path:'ai-assistant',loadComponent:()=>import('./features/ai-assistant/ai-assistant.component').then(m=>m.AiAssistantComponent)},
+  {path:'parametres',loadComponent:()=>import('./features/parametres/parametres.component').then(m=>m.ParametresComponent)},
+  {path:'dashboard',loadComponent:()=>import('./features/dashboard/dashboard.component').then(m=>m.DashboardComponent)}]},
+ {path:'quiz/:id',canActivate:[authGuard],loadComponent:()=>import('./features/passage-quiz/passage-quiz.component').then(m=>m.PassageQuizComponent)},
+ {path:'**',redirectTo:''}];

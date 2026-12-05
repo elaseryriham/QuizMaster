@@ -1,0 +1,9 @@
+.hd{display:flex;justify-content:space-between;align-items:center}.chat{height:55vh;overflow-y:auto;display:flex;flex-direction:column;gap:.8rem}
+.m{display:flex;&.user{justify-content:flex-end}}.bub{max-width:80%;padding:.8rem 1rem;border-radius:18px;background:var(--bg);animation:in .3s}.user .bub{background:var(--grad);color:#fff}@keyframes in{from{opacity:0;transform:translateY(8px)}}
+.dots{display:flex;gap:5px;i{width:8px;height:8px;border-radius:50%;background:var(--muted);animation:b 1s infinite;&:nth-child(2){animation-delay:.2s}&:nth-child(3){animation-delay:.4s}}}@keyframes b{50%{transform:translateY(-6px)}}
+.recs{display:flex;flex-direction:column;gap:.5rem;margin-top:.7rem}.rc{display:flex;flex-direction:column;padding:.7rem;border-radius:12px;background:var(--card);border:1px solid var(--border);color:var(--text);small{color:var(--muted)}}
+.chips{display:flex;flex-wrap:wrap;gap:.5rem;margin:.8rem 0;button{border:1px solid var(--primary);color:var(--primary);background:transparent;border-radius:99px;padding:.4rem .9rem;cursor:pointer;font:inherit;font-size:.82rem}}
+.in{display:flex;gap:.6rem;input{flex:1;padding:.8rem;border-radius:12px;border:1.5px solid var(--border);background:var(--card);color:var(--text);font:inherit}}
+.tx{white-space:pre-wrap;word-break:break-word;line-height:1.55}
+.pick{display:flex;align-items:center;gap:.6rem;flex-wrap:wrap;margin:.2rem 0 .8rem;label{font-weight:600}select{flex:1;min-width:200px;padding:.6rem .8rem;border-radius:12px;border:1.5px solid var(--border);background:var(--card);color:var(--text);font:inherit}}
+.empty{text-align:center;p{margin:0 0 1rem}}.chips button:disabled{opacity:.5;cursor:not-allowed}

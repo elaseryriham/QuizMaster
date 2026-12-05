@@ -1,0 +1,9 @@
+<form [formGroup]="form" (ngSubmit)="verify()">
+ <p class="hint">{{'otp.hint'|t:{email:email()} }}</p>
+ <div class="field"><label>{{'forgot.code'|t}}</label><input formControlName="code" (input)="clean()" inputmode="numeric" maxlength="6" autocomplete="one-time-code" placeholder="123456" class="code" [class.invalid]="touched()&&code.invalid||!!error()"></div>
+ @if(error(); as e){<p class="err" role="alert">{{e.k|t:e.p}}</p>}
+ @if(info()){<p class="okmsg" role="status">✅ {{'otp.resent'|t}}</p>}
+ <button class="btn full" type="submit" [disabled]="busy()">{{'forgot.verify'|t}}</button>
+ <p class="links"><button type="button" class="lnk" [disabled]="busy()||wait()>0" (click)="resend()">{{(wait()>0?'otp.resend.in':'otp.resend')|t:{s:wait()} }}</button></p>
+ <p class="links"><a href="javascript:void(0)" (click)="back.emit()">{{'otp.change'|t}}</a></p>
+</form>

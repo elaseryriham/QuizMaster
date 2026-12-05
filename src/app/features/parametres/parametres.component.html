@@ -1,0 +1,11 @@
+<h1>⚙ {{'nav.settings'|t}}</h1>
+<div class="card"><h3>🎨 {{'theme'|t}}</h3><button class="btn" (click)="theme.toggle()">{{(theme.theme()==='light'?'theme.dark':'theme.light')|t}}</button>
+ <h3>🌐 {{'language'|t}}</h3><button class="btn ghost" (click)="lang.set('fr')">🇫🇷 Français</button> <button class="btn ghost" (click)="lang.set('en')">🇬🇧 English</button> <button class="btn ghost" (click)="lang.set('ar')">🇲🇦 العربية</button></div>
+<div class="card"><h3>🔔 {{'notifs'|t}}</h3>
+ @for(k of ['toasts','sounds','reminders'];track k){<div class="sw"><span>{{'pref.'+k|t}}</span><button class="tg" [class.on]="$any(prefs())[k]" (click)="toggle($any(k))" [attr.aria-pressed]="$any(prefs())[k]"><i></i></button></div>}</div>
+<form class="card" [formGroup]="f" (ngSubmit)="change()"><h3>🔑 {{'changepw'|t}}</h3>
+ <div class="field"><label>{{'currentpw'|t}}</label><qm-password-field [control]="f.controls.cur" autocomplete="current-password"/></div>
+ <div class="field"><label>{{'password'|t}}</label><qm-password-field [control]="f.controls.pw" [invalid]="f.controls.pw.touched&&f.controls.pw.invalid"/>@if(f.controls.pw.touched&&f.controls.pw.invalid){<span class="err">{{'err.weak'|t}}</span>}</div>
+ <div class="field"><label>{{'confirm'|t}}</label><qm-password-field [control]="f.controls.confirm" [invalid]="f.touched&&f.hasError('mismatch')"/>@if(f.touched&&f.hasError('mismatch')){<span class="err">{{'err.mismatch'|t}}</span>}</div><button class="btn" type="submit">{{'save'|t}}</button></form>
+<div class="card danger"><h3>⚠ {{'delacc'|t}}</h3><button class="btn del" (click)="confirmDel.set(true)">🗑 {{'delete'|t}}</button></div>
+@if(confirmDel()){<div class="ov"><div class="card"><h3>{{'delacc'|t}}?</h3><button class="btn ghost" (click)="confirmDel.set(false)">{{'cancel'|t}}</button> <button class="btn del" (click)="del()">{{'delete'|t}}</button></div></div>}

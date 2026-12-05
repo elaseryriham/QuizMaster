@@ -1,0 +1,11 @@
+<h1>{{'login'|t}}</h1>
+<form [formGroup]="f" (ngSubmit)="submit()">
+ <div class="field"><label>{{'identifier'|t}}</label><input qmNoPaste formControlName="id" [class.invalid]="f.controls.id.touched&&f.controls.id.invalid">
+  @if(f.controls.id.touched&&f.controls.id.invalid){<span class="err">{{'err.required'|t}}</span>}</div>
+ <div class="field"><label>{{'password'|t}}</label><qm-password-field [control]="f.controls.pw" autocomplete="current-password"/>
+  @if(f.controls.pw.touched&&f.controls.pw.invalid){<span class="err">{{'err.required'|t}}</span>}</div>
+ @if(error()){<p class="err">{{'err.login'|t}}</p>}
+ <button class="btn full" type="submit">{{'login'|t}}</button>
+</form>
+<p class="links"><a routerLink="/mot-de-passe-oublie">{{'forgot'|t}}</a></p>
+<p class="links">{{'no.account'|t}} <a routerLink="/inscription"><b>{{'register'|t}}</b></a></p>

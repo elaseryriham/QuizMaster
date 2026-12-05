@@ -1,0 +1,23 @@
+<header><a class="logo" routerLink="/">🎓 QuizMaster</a><span class="sp"></span><qm-language-selector/>
+ <button class="ico" (click)="theme.toggle()" aria-label="theme">{{theme.theme()==='light'?'🌙':'☀️'}}</button>
+ @if(auth.isLoggedIn()){<a class="btn" routerLink="/dashboard">{{'nav.dashboard'|t}}</a>}@else{<a class="btn ghost" routerLink="/connexion">{{'login'|t}}</a><a class="btn" routerLink="/inscription">{{'register'|t}}</a>}</header>
+
+<section class="hero"><div class="blob b1"></div><div class="blob b2"></div>
+ <div class="txt"><span class="pill">✨ {{'land.badge'|t}}</span><h1>{{'hero.title'|t}}</h1><p>{{'hero.sub'|t}}</p>
+  <div class="cta">@if(auth.isLoggedIn()){<a class="btn big" routerLink="/dashboard">{{'nav.dashboard'|t}} →</a>}@else{<a class="btn big" routerLink="/inscription">{{'land.start'|t}} →</a><a class="btn ghost big" routerLink="/connexion">{{'login'|t}}</a>}</div>
+  <ul class="stats"><li><b>{{qs.quizzes().length}}</b><span>{{'land.s.quizzes'|t}}</span></li><li><b>{{qs.categories().length}}</b><span>{{'land.s.cats'|t}}</span></li><li><b>{{g.badges.length}}</b><span>{{'land.s.badges'|t}}</span></li><li><b>3</b><span>{{'land.s.langs'|t}}</span></li></ul></div>
+ <div class="demo card"><div class="dh"><span class="chip">💻 {{'cat.Programming'|t}}</span><span class="tm">⏳ 0:24</span></div>
+  <div class="pb"><i></i></div><p class="qn">{{'question'|t}} 1 / 4</p><h3>{{'land.q'|t}}</h3>
+  <div class="opts">@for(a of ['1','2','3','4'];track a;let i=$index){<button type="button" [class.sel]="picked()===i" [attr.aria-pressed]="picked()===i" (click)="picked.set(i)"><span>{{'ABCD'[i]}}</span>{{'land.a'+a|t}}</button>}</div>
+  <p class="fb">@if(picked()===null){<span>{{'land.pick'|t}}</span>}@else{<span>✨ {{'land.preview'|t}}</span>}</p>
+  </div></section>
+
+<section class="sec"><h2>{{'land.why'|t}}</h2>
+ <div class="feat">@for(f of feats;track f.k){<article class="card"><div class="ic">{{f.i}}</div><h3>{{'land.f'+f.k|t}}</h3><p>{{'land.f'+f.k+'d'|t}}</p></article>}</div></section>
+
+<section class="sec alt"><h2>{{'land.how'|t}}</h2>
+ <div class="steps">@for(s of steps;track s){<div class="step"><span class="n">{{s}}</span><h3>{{'land.step'+s|t}}</h3><p>{{'land.step'+s+'d'|t}}</p></div>}</div></section>
+
+<section class="final"><h2>{{'land.final'|t}}</h2><p>{{'land.final.sub'|t}}</p>
+ @if(auth.isLoggedIn()){<a class="btn big" routerLink="/dashboard">{{'nav.dashboard'|t}} →</a>}@else{<a class="btn big" routerLink="/inscription">{{'land.start'|t}} →</a>}</section>
+<footer>© 2027 QuizMaster · {{'app.tagline'|t}}</footer>

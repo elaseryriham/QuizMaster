@@ -1,0 +1,13 @@
+@if(a.user(); as u){
+<div class="card head"><div class="av">@if(u.avatar){<img [src]="u.avatar" alt="">}@else{{{u.firstName[0]}}{{u.lastName[0]}}}</div>
+ <div class="who"><h2>{{u.firstName}} {{u.lastName}}</h2><small>@{{u.username}} · {{u.apogee}}</small>
+  <div class="bar"><i [style.width.%]="a.levelProgress()"></i></div><small>{{'level'|t}} {{a.level()}} · {{u.xp}} XP</small>
+  <div class="btns"><label class="btn ghost">📷 {{'upload'|t}}<input type="file" accept="image/*" hidden (change)="upload($event)"></label>@if(u.avatar){<button class="btn ghost" (click)="remove()">🗑 {{'delete'|t}}</button>}</div></div></div>
+<div class="stats"><div class="card">🏅 {{'rank'|t}} #{{rs.rank()||'—'}}</div><div class="card">🔥 {{u.streak}}</div><div class="card">📝 {{rs.mine().length}}</div><div class="card">🎯 {{rs.average()}}%</div><div class="card">🏆 {{best()}}%</div></div>
+<div class="card"><h3>🎖 {{'nav.rewards'|t}}</h3>@for(b of g.badges;track b.id){@if(u.badges.includes(b.id)){<span class="chip">{{b.icon}} {{g.name(b.id)}}</span>}}@empty{—}</div>
+<form class="card" [formGroup]="f" (ngSubmit)="save()"><h3>{{'nav.profile'|t}}</h3><div class="row">
+ <div class="field"><label>{{'first'|t}}</label><input formControlName="firstName"></div><div class="field"><label>{{'last'|t}}</label><input formControlName="lastName"></div>
+ <div class="field"><label>{{'email'|t}}</label><input formControlName="email" [class.invalid]="f.controls.email.touched&&f.controls.email.invalid">@if(f.controls.email.touched&&f.controls.email.invalid){<span class="err">{{(f.controls.email.hasError('taken')?'err.taken':'err.email')|t}}</span>}</div>
+ <div class="field"><label>{{'dob'|t}}</label><input type="date" formControlName="dob"></div>
+ <div class="field"><label>{{'gender'|t}}</label><select formControlName="gender"><option value="F">{{'female'|t}}</option><option value="M">{{'male'|t}}</option></select></div></div>
+ <button class="btn" type="submit">💾 {{'save'|t}}</button></form>}

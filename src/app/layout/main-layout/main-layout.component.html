@@ -1,0 +1,15 @@
+<div class="shell" [class.collapsed]="collapsed()">
+ <aside [class.open]="open()"><a class="logo" routerLink="/dashboard" [attr.title]="collapsed()?'QuizMaster':null">🎓<span class="lb"> QuizMaster</span></a>
+  <nav>@for(n of nav;track n.to){<a [routerLink]="n.to" routerLinkActive="on" (click)="open.set(false)" [attr.title]="collapsed()?(n.label|t):null"><i>{{n.icon}}</i><span class="lb">{{n.label|t}}</span></a>}</nav>
+  <button class="out" (click)="logout()" [attr.title]="collapsed()?('nav.logout'|t):null">⎋<span class="lb"> {{'nav.logout'|t}}</span></button></aside>
+ <div class="main">
+  <header><button class="burger" (click)="open.update(v=>!v)" aria-label="menu">☰</button>
+   <button class="collapse" (click)="toggleSidebar()" [attr.aria-label]="(collapsed()?'sidebar.expand':'sidebar.collapse')|t" [attr.title]="(collapsed()?'sidebar.expand':'sidebar.collapse')|t" [attr.aria-expanded]="!collapsed()">{{collapsed()?'»':'«'}}</button><span class="sp"></span>
+   <qm-language-selector/><button class="ico" (click)="theme.toggle()" aria-label="theme">{{theme.theme()==='light'?'🌙':'☀️'}}</button>
+   <button class="ico bell" (click)="togglePanel()" [attr.aria-label]="'notifs'|t">🔔@if(notif.unread()){<b>{{notif.unread()}}</b>}</button>
+   <a class="av" routerLink="/profil">@if(auth.user()?.avatar){<img [src]="auth.user()!.avatar" alt="">}@else{{{auth.user()?.firstName?.[0]}}{{auth.user()?.lastName?.[0]}}}</a></header>
+  @if(panel()){<div class="panel card"><div class="ph"><h3>🔔 {{'notifs'|t}}</h3>@if(notif.list().length){<button class="clr" (click)="notif.clear()">🗑 {{'notif.clear'|t}}</button>}</div>
+   @for(n of notif.list();track n.id){<div class="ni" [class]="n.type"><span class="ic">{{icon(n.type)}}</span><div><p>{{n.message}}</p><small>{{n.date|date:'dd/MM/yyyy HH:mm'}}</small></div><button type="button" (click)="notif.remove(n.id)" aria-label="delete">✕</button></div>}@empty{<p class="mut">{{'notif.empty'|t}}</p>}</div>}
+  <section><router-outlet/></section>
+ </div>
+</div>

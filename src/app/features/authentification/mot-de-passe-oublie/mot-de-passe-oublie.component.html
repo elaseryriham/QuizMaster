@@ -1,0 +1,16 @@
+<h1>{{'forgot'|t}}</h1>
+<p class="steps">{{'forgot.step'|t:{n:step()} }}</p>
+@switch(step()){
+@case(1){<form [formGroup]="f1" (ngSubmit)="sendCode()">
+ <p class="hint">{{'forgot.hint1'|t}}</p>
+ <div class="field"><label>{{'email'|t}}</label><input qmNoPaste type="email" formControlName="email" autocomplete="email" [class.invalid]="f1.touched&&f1.invalid">@if(f1.touched&&f1.invalid){<span class="err">{{'err.email'|t}}</span>}</div>
+ @if(error(); as e){<p class="errp" role="alert">{{e.k|t:e.p}}</p>}
+ <button class="btn full" type="submit" [disabled]="busy()">{{'forgot.send'|t}}</button></form>}
+@case(2){<qm-otp-code [purpose]="'reset'" [email]="email()" [deliver]="exists()" (verified)="onVerified()" (back)="step.set(1)"/>}
+@case(3){<form [formGroup]="f3" (ngSubmit)="save()">
+ <p class="hint">{{'forgot.hint3'|t}}</p>
+ <div class="field"><label>{{'password.new'|t}}</label><qm-password-field [control]="f3.controls.password" [invalid]="f3.controls.password.touched&&f3.controls.password.invalid"/>@if(f3.controls.password.touched&&f3.controls.password.invalid){<span class="err">{{'err.weak'|t}}</span>}</div>
+ <div class="field"><label>{{'confirm'|t}}</label><qm-password-field [control]="f3.controls.confirm" [invalid]="f3.touched&&f3.hasError('mismatch')"/>@if(f3.touched&&f3.hasError('mismatch')){<span class="err">{{'err.mismatch'|t}}</span>}</div>
+ <button class="btn full" type="submit">{{'forgot.save'|t}}</button></form>}
+}
+<p class="links"><a routerLink="/connexion">← {{'login'|t}}</a></p>

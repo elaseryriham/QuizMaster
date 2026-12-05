@@ -1,0 +1,17 @@
+<h1>{{'register'|t}}</h1>
+@if(step()===2){<qm-otp-code [purpose]="'signup'" [email]="email()" (verified)="onVerified()" (back)="step.set(1)"/>}@else{
+<form [formGroup]="f" (ngSubmit)="submit()">
+ <div class="row"><div class="field"><label>{{'first'|t}}</label><input qmNoPaste formControlName="firstName" [class.invalid]="bad('firstName')">@if(bad('firstName')){<span class="err">{{'err.required'|t}}</span>}</div>
+ <div class="field"><label>{{'last'|t}}</label><input qmNoPaste formControlName="lastName" [class.invalid]="bad('lastName')">@if(bad('lastName')){<span class="err">{{'err.required'|t}}</span>}</div></div>
+ <div class="field"><label>{{'username'|t}}</label><input qmNoPaste formControlName="username" [class.invalid]="bad('username')">@if(bad('username')){<span class="err">{{(has('taken','taken')||has('username','taken')?'err.taken':'err.required')|t}}</span>}</div>
+ <div class="field"><label>{{'apogee'|t}}</label><input qmNoPaste formControlName="apogee" inputmode="numeric" [class.invalid]="bad('apogee')">@if(bad('apogee')){<span class="err">{{(has('apogee','taken')?'err.taken':'err.required')|t}}</span>}</div>
+ <div class="field"><label>{{'email'|t}}</label><input qmNoPaste formControlName="email" type="email" [class.invalid]="bad('email')">@if(bad('email')){<span class="err">{{(has('email','taken')?'err.taken':'err.email')|t}}</span>}</div>
+ <div class="row"><div class="field"><label>{{'dob'|t}}</label><input type="date" formControlName="dob" [class.invalid]="bad('dob')"></div>
+ <div class="field"><label>{{'gender'|t}}</label><select formControlName="gender"><option value="F">{{'female'|t}}</option><option value="M">{{'male'|t}}</option></select></div></div>
+ <div class="field"><label>{{'password'|t}}</label><qm-password-field [control]="f.controls.password" [invalid]="bad('password')"/>@if(bad('password')){<span class="err">{{'err.weak'|t}}</span>}</div>
+ <div class="field"><label>{{'confirm'|t}}</label><qm-password-field [control]="f.controls.confirm" [invalid]="f.touched&&f.hasError('mismatch')"/>
+  @if(f.touched&&f.hasError('mismatch')){<span class="err">{{'err.mismatch'|t}}</span>}</div>
+ @if(sendError(); as e){<p class="err" role="alert">{{e.k|t:e.p}}</p>}
+ <button class="btn full" type="submit" [disabled]="busy()">{{'register'|t}}</button>
+</form>}
+<p class="links">{{'has.account'|t}} <a routerLink="/connexion"><b>{{'login'|t}}</b></a></p>
