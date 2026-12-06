@@ -1,0 +1,6 @@
+<h1>🏆 {{'nav.leaderboard'|t}}</h1>
+@if(!rs.ranking().length){<div class="card empty">🏆 <h3>{{'lb.empty'|t}}</h3><p>{{'lb.empty.hint'|t}}</p></div>}@else{
+<div class="pod">@for(p of podium();track p!.u.id){<div class="p p{{p!.pos}} card" [class.me]="p!.u.id===a.user()?.id"><div class="m">{{['','🥇','🥈','🥉'][p!.pos]}}</div><div class="av">{{p!.u.firstName[0]}}{{p!.u.lastName[0]}}</div><b>{{p!.u.username}}</b><strong>{{p!.u.xp}} XP</strong></div>}</div>
+<div class="card tbl"><table><thead><tr><th>#</th><th>{{'username'|t}}</th><th>XP</th><th></th></tr></thead><tbody>
+@for(u of rs.ranking();track u.id;let i=$index){<tr [class.me]="u.id===a.user()?.id"><td>{{i+1}}</td><td>{{u.username}} @if(u.id===a.user()?.id){<em>({{'you'|t}})</em>}</td><td>{{u.xp}}</td><td><div class="bar"><i [style.width.%]="u.xp/top()*100"></i></div></td></tr>}</tbody></table></div>
+}
