@@ -1,0 +1,18 @@
+<h1>⚡ {{'nav.live'|t}}</h1><p class="note">ℹ {{'live.note'|t}}</p>
+@switch(l.step()){
+@case('home'){<div class="two">
+ <div class="card"><h3>🏠 {{'live.create'|t}}</h3><p class="note">{{'live.create.hint'|t}}</p><select [ngModel]="quizId()" (ngModelChange)="quizId.set($event)">@for(q of qs.quizzes();track q.id){<option [value]="q.id">{{q.title}}</option>}</select><button class="btn" (click)="l.create(quizId())">{{'live.create.btn'|t}}</button></div>
+ <div class="card"><h3>🔑 {{'live.join'|t}}</h3><p class="note">{{'live.join.hint'|t}}</p><input [ngModel]="code()" (ngModelChange)="code.set($event)" maxlength="6" inputmode="numeric" placeholder="123456" (keyup.enter)="join()"><button class="btn" (click)="join()">{{'live.join.btn'|t}}</button></div></div>}
+@case('lobby'){<div class="card c"><small>{{'live.code'|t}}</small><div class="code">{{l.code()}}</div>
+ @if(l.isHost()){<div class="share"><button class="btn ghost" (click)="copy()">📋 {{'live.copy'|t}}</button><button class="btn ghost" (click)="share()">📤 {{'live.share'|t}}</button></div><p class="note">{{'live.share.hint'|t}}</p>}
+ <p><b>{{l.quiz()?.title}}</b></p><p class="note">{{'live.players'|t}} ({{l.board().length}})</p>
+ <div class="avs">@for(p of l.board();track p.id){<div class="pa"><span class="av" [class.me]="p.id===l.tabId">{{p.name[0].toUpperCase()}}</span>{{p.name}}</div>}</div>
+ @if(l.isHost()){<button class="btn" (click)="l.start()">▶ {{'live.start'|t}}</button>}@else{<p>⏳ {{'live.wait'|t}}</p>}<button class="btn ghost" (click)="l.reset()">{{'cancel'|t}}</button></div>}
+@case('countdown'){<div class="card c big">{{l.count()}}</div>}
+@case('question'){<ng-container *ngTemplateOutlet="game"/>}
+@case('reveal'){<ng-container *ngTemplateOutlet="game"/>}
+@case('final'){<div class="card c"><h2>🏁 {{'live.final'|t}}</h2>@for(p of l.board();track p.id;let i=$index){<div class="row" [class.me]="p.id===l.tabId"><b>{{i<3?['🥇','🥈','🥉'][i]:i+1}}</b><span>{{p.name}}</span><b>{{p.score}}</b></div>}<button class="btn" (click)="l.reset()">{{'back'|t}}</button></div>}}
+<ng-template #game><div class="gm"><div class="card"><div class="top"><b>{{l.qIdx()+1}}/{{l.questions().length}}</b><span class="tm">⏱ {{l.left()}}</span></div><h2>{{l.q().text}}</h2>
+ <div class="ans">@for(a of l.q().answers;track a.id){<button [class.sel]="l.picked()===a.id" [class.ok]="l.step()==='reveal'&&a.correct" [class.ko]="l.step()==='reveal'&&l.picked()===a.id&&!a.correct" [disabled]="l.step()==='reveal'||!!l.picked()" (click)="l.pick(a.id)">{{a.text}}</button>}</div>
+ @if(l.step()==='reveal'&&l.q().explanation){<p class="note">💡 {{l.q().explanation}}</p>}</div>
+ <div class="card"><h3>🏆 Live</h3>@for(p of l.board();track p.id){<div class="row" [class.me]="p.id===l.tabId"><span>{{$index+1}}. {{p.name}}</span><b>{{p.score}}</b></div>}</div></div></ng-template>
