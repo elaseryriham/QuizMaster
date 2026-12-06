@@ -1,0 +1,16 @@
+@if(res&&!quiz){<div class="wrap"><div class="card top"><p>{{'res.deleted'|t}}</p><a class="btn" routerLink="/historique">← {{'back.history'|t}}</a></div></div>}
+@if(res&&quiz){
+@if(res.percent>=80){<div class="conf">@for(c of confetti;track $index){<i [style.left.%]="c.l" [style.animation-delay.s]="c.d" [style.background]="c.c"></i>}</div>}
+<div class="wrap">
+ <a class="btn ghost" routerLink="/historique">← {{'back.history'|t}}</a>
+ <div class="card top"><h1 [class.g]="res.percent>=50" [class.r]="res.percent<50">{{res.percent}}%</h1><p>{{correct}} / {{res.answers.length}} · {{quiz.title}}</p><p class="fb">{{feedback()|t}}</p></div>
+ <div class="two"><div class="card ok">✅ {{correct}} {{'correct'|t}}</div><div class="card ko">❌ {{wrong}} {{'incorrect'|t}}</div></div>
+ <div class="two"><div class="card">⏱ {{fmt(res.timeSec)}}</div><div class="card">⚡ +{{res.xpEarned}} XP</div></div>
+ <div class="card">{{'level'|t}} {{a.level()}} · {{'rank'|t}} {{rs.rank()||'—'}}/{{rs.ranking().length}}<div class="bar"><i [style.width.%]="a.levelProgress()"></i></div></div>
+ @if(res.newBadges?.length){<div class="card"><h3>🏅 {{'newbadges'|t}}</h3>@for(b of res.newBadges;track b){<span class="chip">{{badge(b)?.icon}} {{g.name(b)}}</span>}</div>}
+ <h2>{{'correction'|t}}</h2>
+ @for(x of res.answers;track x.questionId;let i=$index){<div class="card c" [class.ok]="x.correct" [class.ko]="!x.correct"><b>{{i+1}}. {{quiz.questions[i].text}}</b>
+  <p>{{'yourans'|t}}: {{x.cheated?'⚠ '+('warn.tab'|t):ans(i,x.answerId)}}</p>@if(!x.correct){<p>✔ {{'goodans'|t}}: {{good(i)}}</p>}
+  @if(quiz.questions[i].explanation){<p class="exp">💡 {{quiz.questions[i].explanation}}</p>}</div>}
+ <div class="btns"><a class="btn" [routerLink]="['/quiz',quiz.id]">↻ {{'retry'|t}}</a><a class="btn ghost" [routerLink]="['/ai-assistant']" [queryParams]="{result:res.id}">🤖 {{'res.explain'|t}}</a><a class="btn ghost" routerLink="/historique">{{'back.history'|t}}</a><a class="btn ghost" routerLink="/dashboard">{{'nav.dashboard'|t}}</a></div>
+</div>}

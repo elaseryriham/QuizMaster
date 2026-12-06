@@ -1,0 +1,3 @@
+.row{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:.8rem}.qc{margin-top:1rem}.hd{display:flex;justify-content:space-between;margin-bottom:.6rem}
+.ans{display:flex;gap:.5rem;align-items:center;margin-bottom:.5rem;input[type=text],input:not([type]){flex:1;padding:.6rem;border-radius:10px;border:1.5px solid var(--border);background:var(--card);color:var(--text)}input.invalid{border-color:var(--danger)}}
+.lnk{background:none;border:0;color:var(--danger);cursor:pointer}.btns{display:flex;gap:.7rem;flex-wrap:wrap;margin:1rem 0}li.ok{color:var(--ok);font-weight:700}

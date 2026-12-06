@@ -1,0 +1,18 @@
+@if(quiz){
+@if(geo()!=='ok'){<div class="ov"><div class="card"><h3>📍 {{'geo.'+geo()|t}}</h3><a class="btn" routerLink="/catalogue">{{'back'|t}}</a></div></div>}
+<div class="wrap">
+ <header><a routerLink="/catalogue" class="x">✕</a><div><b>{{quiz.title}}</b><small> · {{'diff.'+quiz.difficulty|t}}</small></div>
+  <div class="timers"><span [class.low]="qLeft()<=5">⏳ {{qLeft()}}s</span><span [class.low]="globalLeft()<=30">⏱ {{fmt(globalLeft())}}</span></div></header>
+ <div class="pb"><i [style.width.%]="progress()"></i></div>
+ <p class="cnt">{{'question'|t}} {{idx()+1}} / {{quiz.questions.length}}</p>
+ <div class="stage">
+  <main class="card"><h2>{{q().text}}</h2>
+   @if(locked()){<p class="warn">⚠ {{'warn.tab'|t}}</p>}
+   <div class="ans">@for(a of q().answers;track a.id){<button [class.sel]="picked()[q().id]===a.id&&!reveal()" [class.rt]="reveal()==='ok'&&picked()[q().id]===a.id" [class.wr]="reveal()==='ko'&&picked()[q().id]===a.id" [disabled]="locked()" (click)="pick(a.id)"><span>{{'ABCD'[$index]}}</span>{{a.text}}</button>}</div></main>
+  <div class="side">@if(idx()<quiz.questions.length-1){<button class="btn nx" (click)="onNext()">{{'next'|t}} →</button>}@else{<button class="btn nx" (click)="onNext()">{{'submit'|t}} ✓</button>}</div>
+ </div>
+ <nav class="dots" aria-hidden="true">@for(x of quiz.questions;track x.id){<span [class.cur]="$index===idx()" [class.ok]="picked()[x.id]" [class.bad]="cheated().has(x.id)">{{$index+1}}</span>}</nav>
+</div>
+@if(confirm()){<div class="ov"><div class="card"><h3>{{'confirm.submit'|t}}</h3><p>{{answered()}} / {{quiz.questions.length}} {{'answered'|t}}</p>
+ <button class="btn ghost" (click)="confirm.set(false)">{{'cancel'|t}}</button> <button class="btn" (click)="submit()">{{'submit'|t}}</button></div></div>}
+}

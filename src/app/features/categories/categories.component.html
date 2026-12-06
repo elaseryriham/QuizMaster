@@ -1,0 +1,6 @@
+<h1>{{'nav.categories'|t}}</h1>
+<div class="grid">@for(c of qs.categories();track c.name;let i=$index){@let s=info(c.name);
+ <article class="card cat" [style.--h]="i*36"><div class="ic">{{c.icon}}</div><h3>{{'cat.'+c.name|t}}</h3><p>{{'catd.'+c.name|t}}</p>
+  <small>{{s.count}} {{'quizzes'|t}} · {{s.questions}} {{'questions'|t}}</small>
+  <div class="bar"><i [style.width.%]="s.pct"></i></div><small>{{s.pct}}%</small>
+  <a class="btn" routerLink="/catalogue" [queryParams]="{cat:c.name}">{{'viewquizzes'|t}}</a></article>}</div>

@@ -1,0 +1,18 @@
+<h1>➕ {{'nav.create'|t}}</h1>
+<form [formGroup]="f" (ngSubmit)="save()">
+<div class="card"><div class="field"><label>{{'title'|t}}</label><input formControlName="title" [class.invalid]="f.controls.title.touched&&f.controls.title.invalid"></div>
+ <div class="field"><label>{{'description'|t}}</label><input formControlName="description" [class.invalid]="f.controls.description.touched&&f.controls.description.invalid"></div>
+ <div class="row"><div class="field"><label>{{'cat'|t}}</label><select formControlName="category"><option value="">—</option>@for(c of qs.categories();track c.name){<option [value]="c.name">{{'cat.'+c.name|t}}</option>}</select></div>
+ <div class="field"><label>{{'diff'|t}}</label><select formControlName="difficulty"><option value="Easy">{{'diff.Easy'|t}}</option><option value="Medium">{{'diff.Medium'|t}}</option><option value="Hard">{{'diff.Hard'|t}}</option><option value="Mixed">{{'diff.Mixed'|t}}</option></select></div>
+ <div class="field"><label>{{'duration'|t}} (min)</label><input type="number" formControlName="durationMin"></div></div></div>
+<div formArrayName="questions">@for(q of questions.controls;track q;let i=$index){<div class="card qc" [formGroupName]="i">
+ <div class="hd"><b>{{'question'|t}} {{i+1}}</b><button type="button" class="lnk" (click)="delQ(i)">🗑 {{'delete'|t}}</button></div>
+ <div class="field"><input formControlName="text" [placeholder]="'question'|t" [class.invalid]="q.get('text')?.touched&&q.get('text')?.invalid"></div>
+ <div class="row"><div class="field"><label>{{'points'|t}}</label><input type="number" formControlName="points"></div><div class="field"><label>{{'explanation'|t}}</label><input formControlName="explanation"></div></div>
+ <div formArrayName="answers">@for(a of answers(q).controls;track a;let j=$index){<div class="ans" [formGroupName]="j"><input type="radio" [value]="j" [checked]="q.get('correct')?.value===j" (change)="q.get('correct')?.setValue(j)" [title]="'markcorrect'|t">
+  <input formControlName="text" [placeholder]="('answer'|t)+' '+(j+1)" [class.invalid]="a.touched&&a.invalid"></div>}</div>
+ <p class="note">ℹ {{'create.four'|t}}</p>@if(dup(q)){<p class="err">{{'create.err.dup'|t}}</p>}</div>}</div>
+<div class="btns"><button type="button" class="btn ghost" (click)="addQ()">＋ {{'addq'|t}}</button><button type="button" class="btn ghost" (click)="preview.set(!preview())">👁 {{'preview'|t}}</button><button class="btn" type="submit">💾 {{'save'|t}}</button></div>
+</form>
+@if(preview()){<div class="card"><h2>{{value().title||'—'}}</h2><p>{{value().description}} · {{'cat.'+value().category|t}} · {{'diff.'+value().difficulty|t}} · {{value().durationMin}} min</p>
+ @for(q of value().questions;track $index){<p><b>{{$index+1}}. {{q.text}}</b> ({{q.points}} pts)</p><ul>@for(a of q.answers;track $index){<li [class.ok]="$index===q.correct">{{a.text}}</li>}</ul>}</div>}

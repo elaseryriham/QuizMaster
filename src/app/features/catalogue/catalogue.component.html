@@ -1,0 +1,13 @@
+<h1>{{'nav.catalogue'|t}}</h1>
+<div class="bar card">
+ <input [ngModel]="search()" (ngModelChange)="search.set($event)" [placeholder]="'search'|t">
+ <select [ngModel]="cat()" (ngModelChange)="cat.set($event)"><option value="">{{'cat'|t}}: {{'all'|t}}</option>@for(c of qs.categories();track c.name){<option [value]="c.name">{{c.icon}} {{'cat.'+c.name|t}}</option>}</select>
+ <select [ngModel]="diff()" (ngModelChange)="diff.set($event)"><option value="">{{'diff'|t}}: {{'all'|t}}</option>@for(d of ['Easy','Medium','Hard','Mixed'];track d){<option [value]="d">{{'diff.'+d|t}}</option>}</select>
+ <select [ngModel]="sort()" (ngModelChange)="sort.set($event)"><option value="title">{{'sort.title'|t}}</option><option value="diff">{{'sort.diff'|t}}</option><option value="duration">{{'sort.duration'|t}}</option></select>
+</div>
+@if(list().length){<div class="grid">@for(q of list();track q.id){
+ <article class="card q"><div class="top">{{icon(q.category)}}<span class="b {{q.difficulty}}">{{'diff.'+q.difficulty|t}}</span></div>
+  <small>{{'cat.'+q.category|t}}</small><h3>{{q.title}}</h3><p>{{q.description}}</p>
+  <div class="meta">❓ {{q.questions.length}} · ⏱ {{q.durationMin}} min @if(rs.best(q.id)){· 🏆 {{rs.best(q.id)}}%}</div>
+  <a class="btn" [routerLink]="['/quiz',q.id]">{{'start'|t}}</a></article>}</div>
+}@else{<div class="card empty">🔍 {{'empty'|t}}<br><button class="btn ghost" (click)="reset()">{{'reset'|t}}</button></div>}

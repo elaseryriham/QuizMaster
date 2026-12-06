@@ -1,0 +1,11 @@
+<h1>🗃 {{'nav.myquizzes'|t}}</h1>
+@if(list().length){
+<div class="bar card"><label class="ck"><input type="checkbox" [checked]="all()" (change)="toggleAll()"> {{'select.all'|t}}</label><span class="sp"></span>
+ <button class="btn del" [disabled]="!sel().size" (click)="askSelected()">🗑 {{'my.delete.sel'|t}} ({{sel().size}})</button>
+ <button class="btn ghost" (click)="askAll()">🗑 {{'my.delete.all'|t}} ({{list().length}})</button></div>
+@for(q of list();track q.id){<div class="card r"><input type="checkbox" [checked]="sel().has(q.id)" (change)="toggle(q.id)" [attr.aria-label]="q.title">
+ <div class="in"><b>{{q.title}}</b><small>{{'cat.'+q.category|t}} · {{'diff.'+q.difficulty|t}} · {{q.questions.length}} {{'questions'|t}} · {{q.durationMin}} min</small></div>
+ <a class="btn ghost" [routerLink]="['/quiz',q.id]">▶ {{'start'|t}}</a><button class="rm" (click)="ask.set([q.id])" [attr.aria-label]="'delete'|t" [attr.title]="'delete'|t">🗑</button></div>}
+}@else{<div class="card empty">📭 {{'my.empty'|t}}<br><a class="btn" routerLink="/creer-quiz">➕ {{'nav.create'|t}}</a> <a class="btn ghost" routerLink="/import-export">📦 {{'import'|t}}</a></div>}
+@if(ask(); as ids){<div class="ov"><div class="card"><h3>{{'my.confirm'|t:{n:ids.length} }}</h3><p class="note">{{'irreversible'|t}}</p>
+ <button class="btn ghost" (click)="ask.set(null)">{{'cancel'|t}}</button> <button class="btn del" (click)="confirm()">{{'delete'|t}}</button></div></div>}

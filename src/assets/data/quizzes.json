@@ -1,0 +1,2316 @@
+{
+ "categories": [
+  {
+   "name": "Programming",
+   "icon": "💻",
+   "description": "Python, JS and core language concepts"
+  },
+  {
+   "name": "Web Development",
+   "icon": "🌐",
+   "description": "HTML, CSS, Angular and the modern web"
+  },
+  {
+   "name": "Databases",
+   "icon": "🗄️",
+   "description": "SQL, modeling and NoSQL"
+  },
+  {
+   "name": "Networks",
+   "icon": "📡",
+   "description": "Protocols, addressing and layers"
+  },
+  {
+   "name": "Cybersecurity",
+   "icon": "🛡️",
+   "description": "Threats, crypto and best practices"
+  },
+  {
+   "name": "Algorithms",
+   "icon": "🧮",
+   "description": "Complexity, sorting and data structures"
+  },
+  {
+   "name": "Operating Systems",
+   "icon": "🖥️",
+   "description": "Processes, memory and files"
+  },
+  {
+   "name": "Artificial Intelligence",
+   "icon": "🤖",
+   "description": "Machine learning and neural networks"
+  },
+  {
+   "name": "Cloud Computing",
+   "icon": "☁️",
+   "description": "IaaS, PaaS, containers and DevOps"
+  },
+  {
+   "name": "Software Engineering",
+   "icon": "🧩",
+   "description": "Agile, UML and design patterns"
+  }
+ ],
+ "quizzes": [
+  {
+   "id": "z1",
+   "title": "Python Basics",
+   "description": "Variables, types and control flow",
+   "category": "Programming",
+   "difficulty": "Easy",
+   "durationMin": 10,
+   "questions": [
+    {
+     "id": "q1-0",
+     "text": "Which keyword defines a function in Python?",
+     "points": 10,
+     "explanation": "def starts a function definition (def add(a, b):). lambda only builds small anonymous functions; func and function are not Python keywords.",
+     "answers": [
+      {
+       "id": "a0",
+       "text": "func",
+       "correct": false
+      },
+      {
+       "id": "a1",
+       "text": "def",
+       "correct": true
+      },
+      {
+       "id": "a2",
+       "text": "function",
+       "correct": false
+      },
+      {
+       "id": "a3",
+       "text": "lambda",
+       "correct": false
+      }
+     ]
+    },
+    {
+     "id": "q1-1",
+     "text": "What does len([1,2,3]) return?",
+     "points": 10,
+     "explanation": "len() counts the elements of a sequence: the list holds 3 items, so it returns 3.",
+     "answers": [
+      {
+       "id": "a0",
+       "text": "2",
+       "correct": false
+      },
+      {
+       "id": "a1",
+       "text": "4",
+       "correct": false
+      },
+      {
+       "id": "a2",
+       "text": "3",
+       "correct": true
+      },
+      {
+       "id": "a3",
+       "text": "Error",
+       "correct": false
+      }
+     ]
+    },
+    {
+     "id": "q1-2",
+     "text": "Which is immutable?",
+     "points": 10,
+     "explanation": "A tuple cannot be modified after creation, unlike list, dict and set which can be changed in place.",
+     "answers": [
+      {
+       "id": "a0",
+       "text": "list",
+       "correct": false
+      },
+      {
+       "id": "a1",
+       "text": "dict",
+       "correct": false
+      },
+      {
+       "id": "a2",
+       "text": "set",
+       "correct": false
+      },
+      {
+       "id": "a3",
+       "text": "tuple",
+       "correct": true
+      }
+     ]
+    },
+    {
+     "id": "q1-3",
+     "text": "Output of 2**3?",
+     "points": 10,
+     "explanation": "** is the power operator: 2**3 = 2 × 2 × 2 = 8.",
+     "answers": [
+      {
+       "id": "a0",
+       "text": "8",
+       "correct": true
+      },
+      {
+       "id": "a1",
+       "text": "6",
+       "correct": false
+      },
+      {
+       "id": "a2",
+       "text": "9",
+       "correct": false
+      },
+      {
+       "id": "a3",
+       "text": "5",
+       "correct": false
+      }
+     ]
+    }
+   ],
+   "i18n": {
+    "fr": {
+     "title": "Bases de Python",
+     "description": "Variables, types et structures de contrôle",
+     "questions": [
+      {
+       "text": "Quel mot-clé permet de définir une fonction en Python ?",
+       "explanation": "def introduit la définition d'une fonction (def addition(a, b):). lambda ne crée que de petites fonctions anonymes ; func et function ne sont pas des mots-clés Python."
+      },
+      {
+       "text": "Que renvoie len([1,2,3]) ?",
+       "answers": [
+        "2",
+        "4",
+        "3",
+        "Erreur"
+       ],
+       "explanation": "len() compte les éléments d'une séquence : la liste contient 3 éléments, donc le résultat est 3."
+      },
+      {
+       "text": "Lequel de ces types est immuable ?",
+       "explanation": "Un tuple ne peut plus être modifié après sa création, contrairement à list, dict et set qui se modifient sur place."
+      },
+      {
+       "text": "Quel est le résultat de 2**3 ?",
+       "explanation": "** est l'opérateur de puissance : 2**3 = 2 × 2 × 2 = 8."
+      }
+     ]
+    },
+    "ar": {
+     "title": "أساسيات بايثون",
+     "description": "المتغيرات والأنواع وبنى التحكم",
+     "questions": [
+      {
+       "explanation": "الكلمة def تبدأ تعريف الدالة (def add(a, b):). أما lambda فتنشئ دوال مجهولة صغيرة فقط، و func و function ليستا كلمتين محجوزتين في بايثون."
+      },
+      {
+       "explanation": "الدالة len() تعدّ عناصر التسلسل: القائمة فيها 3 عناصر، فالنتيجة 3."
+      },
+      {
+       "explanation": "لا يمكن تعديل tuple بعد إنشائه، بخلاف list و dict و set التي يمكن تغييرها."
+      },
+      {
+       "explanation": "** هو عامل الأس: 2**3 = 2 × 2 × 2 = 8."
+      }
+     ]
+    }
+   }
+  },
+  {
+   "id": "z2",
+   "title": "JavaScript Essentials",
+   "description": "Scope, closures and async",
+   "category": "Programming",
+   "difficulty": "Medium",
+   "durationMin": 15,
+   "questions": [
+    {
+     "id": "q2-0",
+     "text": "What does === check?",
+     "points": 10,
+     "explanation": "=== is strict equality: it compares both value and type, with no type coercion (1 === '1' is false).",
+     "answers": [
+      {
+       "id": "a0",
+       "text": "Value only",
+       "correct": false
+      },
+      {
+       "id": "a1",
+       "text": "Reference only",
+       "correct": false
+      },
+      {
+       "id": "a2",
+       "text": "Value and type",
+       "correct": true
+      },
+      {
+       "id": "a3",
+       "text": "Type only",
+       "correct": false
+      }
+     ]
+    },
+    {
+     "id": "q2-1",
+     "text": "Which declares a block-scoped variable?",
+     "points": 10,
+     "explanation": "let (and const) are block-scoped, whereas var is function-scoped. def and dim do not exist in JavaScript.",
+     "answers": [
+      {
+       "id": "a0",
+       "text": "var",
+       "correct": false
+      },
+      {
+       "id": "a1",
+       "text": "def",
+       "correct": false
+      },
+      {
+       "id": "a2",
+       "text": "dim",
+       "correct": false
+      },
+      {
+       "id": "a3",
+       "text": "let",
+       "correct": true
+      }
+     ]
+    },
+    {
+     "id": "q2-2",
+     "text": "Promise.all resolves when…",
+     "points": 10,
+     "explanation": "Promise.all waits for every promise to resolve; it rejects as soon as one of them rejects.",
+     "answers": [
+      {
+       "id": "a0",
+       "text": "all promises resolve",
+       "correct": true
+      },
+      {
+       "id": "a1",
+       "text": "one resolves",
+       "correct": false
+      },
+      {
+       "id": "a2",
+       "text": "none resolve",
+       "correct": false
+      },
+      {
+       "id": "a3",
+       "text": "timeout",
+       "correct": false
+      }
+     ]
+    },
+    {
+     "id": "q2-3",
+     "text": "typeof null returns?",
+     "points": 10,
+     "explanation": "typeof null returns 'object': a historical bug of the language kept for backward compatibility.",
+     "answers": [
+      {
+       "id": "a0",
+       "text": "null",
+       "correct": false
+      },
+      {
+       "id": "a1",
+       "text": "object",
+       "correct": true
+      },
+      {
+       "id": "a2",
+       "text": "undefined",
+       "correct": false
+      },
+      {
+       "id": "a3",
+       "text": "number",
+       "correct": false
+      }
+     ]
+    }
+   ],
+   "i18n": {
+    "fr": {
+     "title": "Essentiels de JavaScript",
+     "description": "Portée, fermetures et asynchrone",
+     "questions": [
+      {
+       "text": "Que vérifie l'opérateur === ?",
+       "answers": [
+        "La valeur uniquement",
+        "La référence uniquement",
+        "La valeur et le type",
+        "Le type uniquement"
+       ],
+       "explanation": "=== est l'égalité stricte : elle compare la valeur ET le type, sans conversion (1 === '1' est faux)."
+      },
+      {
+       "text": "Quel mot-clé déclare une variable à portée de bloc ?",
+       "explanation": "let (et const) ont une portée de bloc, alors que var a une portée de fonction. def et dim n'existent pas en JavaScript."
+      },
+      {
+       "text": "Promise.all se résout quand…",
+       "answers": [
+        "toutes les promesses sont résolues",
+        "une promesse est résolue",
+        "aucune promesse n'est résolue",
+        "le délai expire"
+       ],
+       "explanation": "Promise.all attend que toutes les promesses soient résolues ; elle est rejetée dès que l'une d'elles échoue."
+      },
+      {
+       "text": "Que renvoie typeof null ?",
+       "answers": [
+        "null",
+        "object",
+        "undefined",
+        "number"
+       ],
+       "explanation": "typeof null renvoie « object » : c'est un bug historique du langage conservé pour la compatibilité."
+      }
+     ]
+    },
+    "ar": {
+     "title": "أساسيات جافاسكريبت",
+     "description": "النطاق والإغلاقات والبرمجة غير المتزامنة",
+     "questions": [
+      {
+       "explanation": "=== هو المساواة الصارمة: يقارن القيمة والنوع معاً دون تحويل (1 === '1' خاطئة)."
+      },
+      {
+       "explanation": "let (و const) لهما نطاق الكتلة، بينما var نطاقه الدالة. أما def و dim فغير موجودتين في جافاسكريبت."
+      },
+      {
+       "explanation": "Promise.all تنتظر حتى تتحقق كل الوعود؛ وترفض فور فشل أي وعد منها."
+      },
+      {
+       "explanation": "typeof null تعيد 'object': خطأ تاريخي في اللغة أُبقي عليه للتوافق."
+      }
+     ]
+    }
+   }
+  },
+  {
+   "id": "z3",
+   "title": "HTML & CSS Fundamentals",
+   "description": "Structure and styling",
+   "category": "Web Development",
+   "difficulty": "Easy",
+   "durationMin": 10,
+   "questions": [
+    {
+     "id": "q3-0",
+     "text": "Which tag creates a hyperlink?",
+     "points": 10,
+     "explanation": "<a href='...'> creates a hyperlink. <link> is used in <head> for stylesheets; <href> and <url> are not tags.",
+     "answers": [
+      {
+       "id": "a0",
+       "text": "<link>",
+       "correct": false
+      },
+      {
+       "id": "a1",
+       "text": "<href>",
+       "correct": false
+      },
+      {
+       "id": "a2",
+       "text": "<url>",
+       "correct": false
+      },
+      {
+       "id": "a3",
+       "text": "<a>",
+       "correct": true
+      }
+     ]
+    },
+    {
+     "id": "q3-1",
+     "text": "CSS property for text color?",
+     "points": 10,
+     "explanation": "color sets the text color; font-color, text-style and fg do not exist in CSS.",
+     "answers": [
+      {
+       "id": "a0",
+       "text": "color",
+       "correct": true
+      },
+      {
+       "id": "a1",
+       "text": "font-color",
+       "correct": false
+      },
+      {
+       "id": "a2",
+       "text": "text-style",
+       "correct": false
+      },
+      {
+       "id": "a3",
+       "text": "fg",
+       "correct": false
+      }
+     ]
+    },
+    {
+     "id": "q3-2",
+     "text": "Flexbox main axis default?",
+     "points": 10,
+     "explanation": "The default flex-direction is row, so the main axis runs horizontally (left to right in LTR).",
+     "answers": [
+      {
+       "id": "a0",
+       "text": "column",
+       "correct": false
+      },
+      {
+       "id": "a1",
+       "text": "row",
+       "correct": true
+      },
+      {
+       "id": "a2",
+       "text": "diagonal",
+       "correct": false
+      },
+      {
+       "id": "a3",
+       "text": "grid",
+       "correct": false
+      }
+     ]
+    },
+    {
+     "id": "q3-3",
+     "text": "Which is semantic?",
+     "points": 10,
+     "explanation": "<article> describes the meaning of its content, whereas <div> and <span> are generic containers and <b> is only presentational.",
+     "answers": [
+      {
+       "id": "a0",
+       "text": "<div>",
+       "correct": false
+      },
+      {
+       "id": "a1",
+       "text": "<span>",
+       "correct": false
+      },
+      {
+       "id": "a2",
+       "text": "<article>",
+       "correct": true
+      },
+      {
+       "id": "a3",
+       "text": "<b>",
+       "correct": false
+      }
+     ]
+    }
+   ],
+   "i18n": {
+    "fr": {
+     "title": "Bases de HTML et CSS",
+     "description": "Structure et mise en forme",
+     "questions": [
+      {
+       "text": "Quelle balise crée un lien hypertexte ?",
+       "explanation": "<a href='...'> crée un lien hypertexte. <link> sert dans <head> pour les feuilles de style ; <href> et <url> ne sont pas des balises."
+      },
+      {
+       "text": "Quelle propriété CSS définit la couleur du texte ?",
+       "explanation": "color définit la couleur du texte ; font-color, text-style et fg n'existent pas en CSS."
+      },
+      {
+       "text": "Quel est l'axe principal par défaut de Flexbox ?",
+       "answers": [
+        "colonne",
+        "ligne",
+        "diagonale",
+        "grille"
+       ],
+       "explanation": "flex-direction vaut row par défaut : l'axe principal est donc horizontal (de gauche à droite en LTR)."
+      },
+      {
+       "text": "Laquelle de ces balises est sémantique ?",
+       "explanation": "<article> décrit le sens de son contenu, alors que <div> et <span> sont des conteneurs génériques et <b> est purement visuelle."
+      }
+     ]
+    },
+    "ar": {
+     "title": "أساسيات HTML و CSS",
+     "description": "البنية والتنسيق",
+     "questions": [
+      {
+       "explanation": "الوسم <a href='...'> ينشئ رابطاً تشعبياً. أما <link> فيُستخدم في <head> لملفات التنسيق، و <href> و <url> ليسا وسمين."
+      },
+      {
+       "explanation": "الخاصية color تحدد لون النص؛ أما font-color و text-style و fg فغير موجودة في CSS."
+      },
+      {
+       "explanation": "القيمة الافتراضية لـ flex-direction هي row، فالمحور الرئيسي أفقي (من اليسار لليمين في LTR)."
+      },
+      {
+       "explanation": "الوسم <article> يصف معنى محتواه، أما <div> و <span> فحاويتان عامتان و <b> للتنسيق فقط."
+      }
+     ]
+    }
+   }
+  },
+  {
+   "id": "z4",
+   "title": "Angular Core",
+   "description": "Components, signals and routing",
+   "category": "Web Development",
+   "difficulty": "Medium",
+   "durationMin": 15,
+   "questions": [
+    {
+     "id": "q4-0",
+     "text": "Angular signals are created with…",
+     "points": 10,
+     "explanation": "signal(initialValue) creates a writable signal; read it by calling it (count()) and change it with set() or update().",
+     "answers": [
+      {
+       "id": "a0",
+       "text": "signal()",
+       "correct": true
+      },
+      {
+       "id": "a1",
+       "text": "state()",
+       "correct": false
+      },
+      {
+       "id": "a2",
+       "text": "ref()",
+       "correct": false
+      },
+      {
+       "id": "a3",
+       "text": "observable()",
+       "correct": false
+      }
+     ]
+    },
+    {
+     "id": "q4-1",
+     "text": "Which derives a value from signals?",
+     "points": 10,
+     "explanation": "computed() builds a read-only value from other signals and recalculates only when they change. effect() runs side effects instead.",
+     "answers": [
+      {
+       "id": "a0",
+       "text": "effect()",
+       "correct": false
+      },
+      {
+       "id": "a1",
+       "text": "computed()",
+       "correct": true
+      },
+      {
+       "id": "a2",
+       "text": "derive()",
+       "correct": false
+      },
+      {
+       "id": "a3",
+       "text": "map()",
+       "correct": false
+      }
+     ]
+    },
+    {
+     "id": "q4-2",
+     "text": "Lazy loading uses…",
+     "points": 10,
+     "explanation": "In routes, loadComponent (or loadChildren) combined with a dynamic import() loads the code only when the route is visited.",
+     "answers": [
+      {
+       "id": "a0",
+       "text": "require",
+       "correct": false
+      },
+      {
+       "id": "a1",
+       "text": "import()",
+       "correct": false
+      },
+      {
+       "id": "a2",
+       "text": "loadComponent",
+       "correct": true
+      },
+      {
+       "id": "a3",
+       "text": "preload",
+       "correct": false
+      }
+     ]
+    },
+    {
+     "id": "q4-3",
+     "text": "Reactive forms group class?",
+     "points": 10,
+     "explanation": "FormGroup groups several FormControl objects and tracks their combined value and validity.",
+     "answers": [
+      {
+       "id": "a0",
+       "text": "FormBox",
+       "correct": false
+      },
+      {
+       "id": "a1",
+       "text": "FormSet",
+       "correct": false
+      },
+      {
+       "id": "a2",
+       "text": "FormMap",
+       "correct": false
+      },
+      {
+       "id": "a3",
+       "text": "FormGroup",
+       "correct": true
+      }
+     ]
+    }
+   ],
+   "i18n": {
+    "fr": {
+     "title": "Fondamentaux d'Angular",
+     "description": "Composants, signals et routage",
+     "questions": [
+      {
+       "text": "Les signals Angular se créent avec…",
+       "explanation": "signal(valeurInitiale) crée un signal modifiable ; on le lit en l'appelant (count()) et on le modifie avec set() ou update()."
+      },
+      {
+       "text": "Quelle fonction dérive une valeur à partir de signals ?",
+       "explanation": "computed() construit une valeur en lecture seule à partir d'autres signals et ne se recalcule que s'ils changent. effect() sert aux effets de bord."
+      },
+      {
+       "text": "Le chargement différé (lazy loading) utilise…",
+       "explanation": "Dans les routes, loadComponent (ou loadChildren) avec un import() dynamique charge le code uniquement lorsque la route est visitée."
+      },
+      {
+       "text": "Quelle classe regroupe des contrôles dans les formulaires réactifs ?",
+       "explanation": "FormGroup regroupe plusieurs FormControl et suit leur valeur et leur validité globales."
+      }
+     ]
+    },
+    "ar": {
+     "title": "أساسيات أنغولار",
+     "description": "المكوّنات والإشارات والتوجيه",
+     "questions": [
+      {
+       "explanation": "signal(القيمة_الابتدائية) ينشئ إشارة قابلة للتعديل؛ تُقرأ باستدعائها (count()) وتُعدَّل بـ set() أو update()."
+      },
+      {
+       "explanation": "computed() ينشئ قيمة للقراءة فقط من إشارات أخرى ويعيد حسابها عند تغيّرها فقط. أما effect() فللآثار الجانبية."
+      },
+      {
+       "explanation": "في المسارات، يقوم loadComponent (أو loadChildren) مع import() الديناميكي بتحميل الشيفرة عند زيارة المسار فقط."
+      },
+      {
+       "explanation": "يجمع FormGroup عدة FormControl ويتتبع قيمتها الكلية وصلاحيتها."
+      }
+     ]
+    }
+   }
+  },
+  {
+   "id": "z5",
+   "title": "SQL Queries",
+   "description": "SELECT, JOIN and aggregates",
+   "category": "Databases",
+   "difficulty": "Medium",
+   "durationMin": 15,
+   "questions": [
+    {
+     "id": "q5-0",
+     "text": "Which clause filters groups?",
+     "points": 10,
+     "explanation": "HAVING filters groups after GROUP BY (e.g. on COUNT or SUM); WHERE filters individual rows before grouping.",
+     "answers": [
+      {
+       "id": "a0",
+       "text": "WHERE",
+       "correct": false
+      },
+      {
+       "id": "a1",
+       "text": "HAVING",
+       "correct": true
+      },
+      {
+       "id": "a2",
+       "text": "GROUP",
+       "correct": false
+      },
+      {
+       "id": "a3",
+       "text": "FILTER",
+       "correct": false
+      }
+     ]
+    },
+    {
+     "id": "q5-1",
+     "text": "Which JOIN keeps all left rows?",
+     "points": 10,
+     "explanation": "LEFT JOIN keeps every row of the left table and fills the right side with NULL when no match exists.",
+     "answers": [
+      {
+       "id": "a0",
+       "text": "INNER JOIN",
+       "correct": false
+      },
+      {
+       "id": "a1",
+       "text": "CROSS JOIN",
+       "correct": false
+      },
+      {
+       "id": "a2",
+       "text": "LEFT JOIN",
+       "correct": true
+      },
+      {
+       "id": "a3",
+       "text": "SELF JOIN",
+       "correct": false
+      }
+     ]
+    },
+    {
+     "id": "q5-2",
+     "text": "PRIMARY KEY guarantees…",
+     "points": 10,
+     "explanation": "A primary key guarantees uniqueness (and non-null values) for each row, so each row is identifiable.",
+     "answers": [
+      {
+       "id": "a0",
+       "text": "speed",
+       "correct": false
+      },
+      {
+       "id": "a1",
+       "text": "encryption",
+       "correct": false
+      },
+      {
+       "id": "a2",
+       "text": "nullability",
+       "correct": false
+      },
+      {
+       "id": "a3",
+       "text": "uniqueness",
+       "correct": true
+      }
+     ]
+    },
+    {
+     "id": "q5-3",
+     "text": "Which is NoSQL?",
+     "points": 10,
+     "explanation": "MongoDB is a document-oriented NoSQL database; MySQL, PostgreSQL and Oracle are relational (SQL).",
+     "answers": [
+      {
+       "id": "a0",
+       "text": "MongoDB",
+       "correct": true
+      },
+      {
+       "id": "a1",
+       "text": "MySQL",
+       "correct": false
+      },
+      {
+       "id": "a2",
+       "text": "PostgreSQL",
+       "correct": false
+      },
+      {
+       "id": "a3",
+       "text": "Oracle",
+       "correct": false
+      }
+     ]
+    }
+   ],
+   "i18n": {
+    "fr": {
+     "title": "Requêtes SQL",
+     "description": "SELECT, jointures et agrégats",
+     "questions": [
+      {
+       "text": "Quelle clause filtre les groupes ?",
+       "explanation": "HAVING filtre les groupes après GROUP BY (ex. sur COUNT ou SUM) ; WHERE filtre les lignes avant le regroupement."
+      },
+      {
+       "text": "Quelle jointure conserve toutes les lignes de la table de gauche ?",
+       "explanation": "LEFT JOIN conserve toutes les lignes de la table de gauche et met NULL à droite s'il n'y a pas de correspondance."
+      },
+      {
+       "text": "PRIMARY KEY garantit…",
+       "answers": [
+        "la rapidité",
+        "le chiffrement",
+        "la nullité",
+        "l'unicité"
+       ],
+       "explanation": "Une clé primaire garantit l'unicité (et l'absence de NULL) de chaque ligne, qui devient ainsi identifiable."
+      },
+      {
+       "text": "Lequel est une base de données NoSQL ?",
+       "explanation": "MongoDB est une base NoSQL orientée documents ; MySQL, PostgreSQL et Oracle sont relationnelles (SQL)."
+      }
+     ]
+    },
+    "ar": {
+     "title": "استعلامات SQL",
+     "description": "SELECT والربط والتجميع",
+     "questions": [
+      {
+       "explanation": "HAVING تصفّي المجموعات بعد GROUP BY (مثل COUNT أو SUM)، بينما WHERE تصفّي الصفوف قبل التجميع."
+      },
+      {
+       "explanation": "LEFT JOIN تُبقي كل صفوف الجدول الأيسر وتضع NULL في الجانب الأيمن عند عدم وجود تطابق."
+      },
+      {
+       "explanation": "المفتاح الأساسي يضمن تفرّد كل صف (وعدم كونه NULL)، فيصبح كل صف قابلاً للتعريف."
+      },
+      {
+       "explanation": "MongoDB قاعدة بيانات NoSQL موجّهة للمستندات، بينما MySQL و PostgreSQL و Oracle علائقية (SQL)."
+      }
+     ]
+    }
+   }
+  },
+  {
+   "id": "z6",
+   "title": "Networking Basics",
+   "description": "OSI, TCP/IP and DNS",
+   "category": "Networks",
+   "difficulty": "Easy",
+   "durationMin": 10,
+   "questions": [
+    {
+     "id": "q6-0",
+     "text": "DNS translates…",
+     "points": 10,
+     "explanation": "DNS resolves human-readable domain names (example.com) into IP addresses.",
+     "answers": [
+      {
+       "id": "a0",
+       "text": "IPs to MACs",
+       "correct": false
+      },
+      {
+       "id": "a1",
+       "text": "ports to apps",
+       "correct": false
+      },
+      {
+       "id": "a2",
+       "text": "names to IPs",
+       "correct": true
+      },
+      {
+       "id": "a3",
+       "text": "URLs to files",
+       "correct": false
+      }
+     ]
+    },
+    {
+     "id": "q6-1",
+     "text": "Default HTTPS port?",
+     "points": 10,
+     "explanation": "HTTPS uses port 443 by default; 80 is HTTP, 21 is FTP and 22 is SSH.",
+     "answers": [
+      {
+       "id": "a0",
+       "text": "80",
+       "correct": false
+      },
+      {
+       "id": "a1",
+       "text": "21",
+       "correct": false
+      },
+      {
+       "id": "a2",
+       "text": "22",
+       "correct": false
+      },
+      {
+       "id": "a3",
+       "text": "443",
+       "correct": true
+      }
+     ]
+    },
+    {
+     "id": "q6-2",
+     "text": "Which layer is IP?",
+     "points": 10,
+     "explanation": "IP works at the Network layer (layer 3 of the OSI model) and handles addressing and routing.",
+     "answers": [
+      {
+       "id": "a0",
+       "text": "Network",
+       "correct": true
+      },
+      {
+       "id": "a1",
+       "text": "Transport",
+       "correct": false
+      },
+      {
+       "id": "a2",
+       "text": "Session",
+       "correct": false
+      },
+      {
+       "id": "a3",
+       "text": "Data link",
+       "correct": false
+      }
+     ]
+    },
+    {
+     "id": "q6-3",
+     "text": "TCP is…",
+     "points": 10,
+     "explanation": "TCP is connection-oriented: it opens a connection (three-way handshake) and guarantees ordered, reliable delivery.",
+     "answers": [
+      {
+       "id": "a0",
+       "text": "connectionless",
+       "correct": false
+      },
+      {
+       "id": "a1",
+       "text": "connection-oriented",
+       "correct": true
+      },
+      {
+       "id": "a2",
+       "text": "physical",
+       "correct": false
+      },
+      {
+       "id": "a3",
+       "text": "stateless only",
+       "correct": false
+      }
+     ]
+    }
+   ],
+   "i18n": {
+    "fr": {
+     "title": "Bases des réseaux",
+     "description": "OSI, TCP/IP et DNS",
+     "questions": [
+      {
+       "text": "Le DNS traduit…",
+       "answers": [
+        "des IP en adresses MAC",
+        "des ports en applications",
+        "des noms en adresses IP",
+        "des URL en fichiers"
+       ],
+       "explanation": "Le DNS résout les noms de domaine lisibles (exemple.com) en adresses IP."
+      },
+      {
+       "text": "Quel est le port HTTPS par défaut ?",
+       "explanation": "HTTPS utilise le port 443 par défaut ; 80 correspond à HTTP, 21 à FTP et 22 à SSH."
+      },
+      {
+       "text": "Dans quelle couche se situe IP ?",
+       "answers": [
+        "Réseau",
+        "Transport",
+        "Session",
+        "Liaison de données"
+       ],
+       "explanation": "IP fonctionne dans la couche Réseau (couche 3 du modèle OSI) et gère l'adressage et le routage."
+      },
+      {
+       "text": "TCP est…",
+       "answers": [
+        "sans connexion",
+        "orienté connexion",
+        "physique",
+        "uniquement sans état"
+       ],
+       "explanation": "TCP est orienté connexion : il établit une connexion (poignée de main en trois temps) et garantit une livraison fiable et ordonnée."
+      }
+     ]
+    },
+    "ar": {
+     "title": "أساسيات الشبكات",
+     "description": "OSI و TCP/IP و DNS",
+     "questions": [
+      {
+       "explanation": "يحوّل DNS أسماء النطاقات المقروءة (example.com) إلى عناوين IP."
+      },
+      {
+       "explanation": "يستخدم HTTPS المنفذ 443 افتراضياً؛ 80 لـ HTTP و 21 لـ FTP و 22 لـ SSH."
+      },
+      {
+       "explanation": "يعمل IP في طبقة الشبكة (الطبقة 3 من نموذج OSI) ويتولى العنونة والتوجيه."
+      },
+      {
+       "explanation": "TCP موجّه بالاتصال: يؤسس اتصالاً (مصافحة ثلاثية) ويضمن تسليماً موثوقاً ومرتباً."
+      }
+     ]
+    }
+   }
+  },
+  {
+   "id": "z7",
+   "title": "Security Fundamentals",
+   "description": "Attacks and defenses",
+   "category": "Cybersecurity",
+   "difficulty": "Medium",
+   "durationMin": 15,
+   "questions": [
+    {
+     "id": "q7-0",
+     "text": "SQL injection targets…",
+     "points": 10,
+     "explanation": "SQL injection inserts malicious SQL into user input to alter database queries. Prepared statements prevent it.",
+     "answers": [
+      {
+       "id": "a0",
+       "text": "DNS",
+       "correct": false
+      },
+      {
+       "id": "a1",
+       "text": "Wi-Fi",
+       "correct": false
+      },
+      {
+       "id": "a2",
+       "text": "firmware",
+       "correct": false
+      },
+      {
+       "id": "a3",
+       "text": "database queries",
+       "correct": true
+      }
+     ]
+    },
+    {
+     "id": "q7-1",
+     "text": "Hashing is…",
+     "points": 10,
+     "explanation": "A hash function is one-way: you cannot recover the original data from the hash, which is why it is used to store passwords.",
+     "answers": [
+      {
+       "id": "a0",
+       "text": "one-way",
+       "correct": true
+      },
+      {
+       "id": "a1",
+       "text": "reversible",
+       "correct": false
+      },
+      {
+       "id": "a2",
+       "text": "symmetric",
+       "correct": false
+      },
+      {
+       "id": "a3",
+       "text": "random",
+       "correct": false
+      }
+     ]
+    },
+    {
+     "id": "q7-2",
+     "text": "2FA adds…",
+     "points": 10,
+     "explanation": "2FA adds a second factor (code, app, key) on top of the password, so a stolen password alone is not enough.",
+     "answers": [
+      {
+       "id": "a0",
+       "text": "a longer password",
+       "correct": false
+      },
+      {
+       "id": "a1",
+       "text": "a second factor",
+       "correct": true
+      },
+      {
+       "id": "a2",
+       "text": "a VPN",
+       "correct": false
+      },
+      {
+       "id": "a3",
+       "text": "a firewall",
+       "correct": false
+      }
+     ]
+    },
+    {
+     "id": "q7-3",
+     "text": "HTTPS uses…",
+     "points": 10,
+     "explanation": "HTTPS is HTTP protected by TLS, which encrypts traffic and authenticates the server.",
+     "answers": [
+      {
+       "id": "a0",
+       "text": "FTP",
+       "correct": false
+      },
+      {
+       "id": "a1",
+       "text": "SMTP",
+       "correct": false
+      },
+      {
+       "id": "a2",
+       "text": "TLS",
+       "correct": true
+      },
+      {
+       "id": "a3",
+       "text": "Telnet",
+       "correct": false
+      }
+     ]
+    }
+   ],
+   "i18n": {
+    "fr": {
+     "title": "Fondamentaux de la sécurité",
+     "description": "Attaques et défenses",
+     "questions": [
+      {
+       "text": "L'injection SQL cible…",
+       "answers": [
+        "le DNS",
+        "le Wi-Fi",
+        "le firmware",
+        "les requêtes vers la base de données"
+       ],
+       "explanation": "L'injection SQL insère du SQL malveillant dans une saisie pour modifier les requêtes de la base de données. Les requêtes préparées l'empêchent."
+      },
+      {
+       "text": "Le hachage est…",
+       "answers": [
+        "à sens unique",
+        "réversible",
+        "symétrique",
+        "aléatoire"
+       ],
+       "explanation": "Une fonction de hachage est à sens unique : on ne peut pas retrouver la donnée d'origine, ce qui sert notamment à stocker les mots de passe."
+      },
+      {
+       "text": "L'authentification à deux facteurs (2FA) ajoute…",
+       "answers": [
+        "un mot de passe plus long",
+        "un second facteur",
+        "un VPN",
+        "un pare-feu"
+       ],
+       "explanation": "La 2FA ajoute un second facteur (code, application, clé) au mot de passe : un mot de passe volé ne suffit plus."
+      },
+      {
+       "text": "HTTPS utilise…",
+       "explanation": "HTTPS est HTTP protégé par TLS, qui chiffre les échanges et authentifie le serveur."
+      }
+     ]
+    },
+    "ar": {
+     "title": "أساسيات الأمن السيبراني",
+     "description": "الهجمات والدفاعات",
+     "questions": [
+      {
+       "explanation": "حقن SQL يُدخل شيفرة SQL خبيثة في مدخلات المستخدم لتغيير استعلامات قاعدة البيانات، وتمنعه الاستعلامات المحضّرة."
+      },
+      {
+       "explanation": "دالة التجزئة أحادية الاتجاه: لا يمكن استرجاع البيانات الأصلية منها، ولذلك تُستخدم لتخزين كلمات المرور."
+      },
+      {
+       "explanation": "تضيف المصادقة الثنائية عاملاً ثانياً (رمز أو تطبيق أو مفتاح) إلى كلمة المرور، فلا تكفي كلمة المرور المسروقة وحدها."
+      },
+      {
+       "explanation": "HTTPS هو HTTP محمي بـ TLS الذي يشفّر التبادل ويوثّق الخادم."
+      }
+     ]
+    }
+   }
+  },
+  {
+   "id": "z8",
+   "title": "Algorithms & Complexity",
+   "description": "Big-O and classic algorithms",
+   "category": "Algorithms",
+   "difficulty": "Hard",
+   "durationMin": 20,
+   "questions": [
+    {
+     "id": "q8-0",
+     "text": "Binary search complexity?",
+     "points": 10,
+     "explanation": "Binary search halves the search space at each step, so it runs in O(log n) on a sorted array.",
+     "answers": [
+      {
+       "id": "a0",
+       "text": "O(log n)",
+       "correct": true
+      },
+      {
+       "id": "a1",
+       "text": "O(n)",
+       "correct": false
+      },
+      {
+       "id": "a2",
+       "text": "O(n²)",
+       "correct": false
+      },
+      {
+       "id": "a3",
+       "text": "O(1)",
+       "correct": false
+      }
+     ]
+    },
+    {
+     "id": "q8-1",
+     "text": "Which sort is O(n log n) worst-case?",
+     "points": 10,
+     "explanation": "Merge sort is O(n log n) in every case. Quick sort degrades to O(n²) in the worst case; bubble and insertion sort are O(n²).",
+     "answers": [
+      {
+       "id": "a0",
+       "text": "Bubble sort",
+       "correct": false
+      },
+      {
+       "id": "a1",
+       "text": "Merge sort",
+       "correct": true
+      },
+      {
+       "id": "a2",
+       "text": "Quick sort",
+       "correct": false
+      },
+      {
+       "id": "a3",
+       "text": "Insertion sort",
+       "correct": false
+      }
+     ]
+    },
+    {
+     "id": "q8-2",
+     "text": "Stack order is…",
+     "points": 10,
+     "explanation": "A stack is LIFO (Last In, First Out): the last element pushed is the first one popped.",
+     "answers": [
+      {
+       "id": "a0",
+       "text": "FIFO",
+       "correct": false
+      },
+      {
+       "id": "a1",
+       "text": "random",
+       "correct": false
+      },
+      {
+       "id": "a2",
+       "text": "LIFO",
+       "correct": true
+      },
+      {
+       "id": "a3",
+       "text": "sorted",
+       "correct": false
+      }
+     ]
+    },
+    {
+     "id": "q8-3",
+     "text": "BFS uses a…",
+     "points": 10,
+     "explanation": "BFS explores level by level, which requires a queue (FIFO). DFS uses a stack or recursion.",
+     "answers": [
+      {
+       "id": "a0",
+       "text": "stack",
+       "correct": false
+      },
+      {
+       "id": "a1",
+       "text": "heap",
+       "correct": false
+      },
+      {
+       "id": "a2",
+       "text": "tree only",
+       "correct": false
+      },
+      {
+       "id": "a3",
+       "text": "queue",
+       "correct": true
+      }
+     ]
+    }
+   ],
+   "i18n": {
+    "fr": {
+     "title": "Algorithmes et complexité",
+     "description": "Notation Big-O et algorithmes classiques",
+     "questions": [
+      {
+       "text": "Quelle est la complexité de la recherche dichotomique ?",
+       "explanation": "La recherche dichotomique divise l'espace de recherche par deux à chaque étape : O(log n) sur un tableau trié."
+      },
+      {
+       "text": "Quel tri est en O(n log n) dans le pire des cas ?",
+       "answers": [
+        "Tri à bulles",
+        "Tri fusion",
+        "Tri rapide",
+        "Tri par insertion"
+       ],
+       "explanation": "Le tri fusion est en O(n log n) dans tous les cas. Le tri rapide peut atteindre O(n²) au pire ; les tris à bulles et par insertion sont en O(n²)."
+      },
+      {
+       "text": "L'ordre d'une pile (stack) est…",
+       "answers": [
+        "FIFO",
+        "aléatoire",
+        "LIFO",
+        "trié"
+       ],
+       "explanation": "Une pile est LIFO (dernier entré, premier sorti) : le dernier élément empilé est le premier dépilé."
+      },
+      {
+       "text": "Le parcours en largeur (BFS) utilise…",
+       "answers": [
+        "une pile",
+        "un tas",
+        "un arbre uniquement",
+        "une file"
+       ],
+       "explanation": "Le BFS explore niveau par niveau, ce qui nécessite une file (FIFO). Le DFS utilise une pile ou la récursivité."
+      }
+     ]
+    },
+    "ar": {
+     "title": "الخوارزميات والتعقيد",
+     "description": "رمز Big-O والخوارزميات الكلاسيكية",
+     "questions": [
+      {
+       "explanation": "البحث الثنائي يقسم مجال البحث إلى النصف في كل خطوة، فتعقيده O(log n) على مصفوفة مرتبة."
+      },
+      {
+       "explanation": "الفرز بالدمج O(n log n) في كل الحالات. الفرز السريع قد يصل إلى O(n²) في أسوأ حالة، وفرز الفقاعات والإدراج O(n²)."
+      },
+      {
+       "explanation": "المكدّس LIFO (آخر ما دخل أول ما يخرج): آخر عنصر أُضيف هو أول عنصر يُسحب."
+      },
+      {
+       "explanation": "البحث بالعرض يستكشف مستوى بعد مستوى ويحتاج إلى طابور (FIFO)، بينما DFS يستخدم مكدّساً أو التكرار الذاتي."
+      }
+     ]
+    }
+   }
+  },
+  {
+   "id": "z9",
+   "title": "OS Concepts",
+   "description": "Scheduling and memory",
+   "category": "Operating Systems",
+   "difficulty": "Medium",
+   "durationMin": 15,
+   "questions": [
+    {
+     "id": "q9-0",
+     "text": "A deadlock needs…",
+     "points": 10,
+     "explanation": "Circular wait is one of the four Coffman conditions: each process waits for a resource held by another in the cycle.",
+     "answers": [
+      {
+       "id": "a0",
+       "text": "more RAM",
+       "correct": false
+      },
+      {
+       "id": "a1",
+       "text": "circular wait",
+       "correct": true
+      },
+      {
+       "id": "a2",
+       "text": "a GUI",
+       "correct": false
+      },
+      {
+       "id": "a3",
+       "text": "a thread",
+       "correct": false
+      }
+     ]
+    },
+    {
+     "id": "q9-1",
+     "text": "Virtual memory uses…",
+     "points": 10,
+     "explanation": "Virtual memory relies on paging: memory is split into pages mapped to physical frames, with swapping to disk when needed.",
+     "answers": [
+      {
+       "id": "a0",
+       "text": "caching only",
+       "correct": false
+      },
+      {
+       "id": "a1",
+       "text": "DNS",
+       "correct": false
+      },
+      {
+       "id": "a2",
+       "text": "paging",
+       "correct": true
+      },
+      {
+       "id": "a3",
+       "text": "compilers",
+       "correct": false
+      }
+     ]
+    },
+    {
+     "id": "q9-2",
+     "text": "Which is a Linux command to list files?",
+     "points": 10,
+     "explanation": "ls lists directory contents on Linux. dir /w is a Windows command.",
+     "answers": [
+      {
+       "id": "a0",
+       "text": "dir /w",
+       "correct": false
+      },
+      {
+       "id": "a1",
+       "text": "list",
+       "correct": false
+      },
+      {
+       "id": "a2",
+       "text": "show",
+       "correct": false
+      },
+      {
+       "id": "a3",
+       "text": "ls",
+       "correct": true
+      }
+     ]
+    },
+    {
+     "id": "q9-3",
+     "text": "A process is…",
+     "points": 10,
+     "explanation": "A process is a program in execution, with its own memory space and state, unlike the program file stored on disk.",
+     "answers": [
+      {
+       "id": "a0",
+       "text": "a running program",
+       "correct": true
+      },
+      {
+       "id": "a1",
+       "text": "a file",
+       "correct": false
+      },
+      {
+       "id": "a2",
+       "text": "a disk",
+       "correct": false
+      },
+      {
+       "id": "a3",
+       "text": "a driver",
+       "correct": false
+      }
+     ]
+    }
+   ],
+   "i18n": {
+    "fr": {
+     "title": "Concepts des systèmes d'exploitation",
+     "description": "Ordonnancement et mémoire",
+     "questions": [
+      {
+       "text": "Un interblocage (deadlock) nécessite…",
+       "answers": [
+        "plus de RAM",
+        "une attente circulaire",
+        "une interface graphique",
+        "un thread"
+       ],
+       "explanation": "L'attente circulaire est l'une des quatre conditions de Coffman : chaque processus attend une ressource détenue par un autre du cycle."
+      },
+      {
+       "text": "La mémoire virtuelle utilise…",
+       "answers": [
+        "uniquement le cache",
+        "le DNS",
+        "la pagination",
+        "les compilateurs"
+       ],
+       "explanation": "La mémoire virtuelle repose sur la pagination : la mémoire est découpée en pages associées à des cadres physiques, avec échange sur disque si besoin."
+      },
+      {
+       "text": "Quelle commande Linux liste les fichiers ?",
+       "answers": [
+        "dir /w",
+        "list",
+        "show",
+        "ls"
+       ],
+       "explanation": "ls liste le contenu d'un répertoire sous Linux. dir /w est une commande Windows."
+      },
+      {
+       "text": "Un processus est…",
+       "answers": [
+        "un programme en cours d'exécution",
+        "un fichier",
+        "un disque",
+        "un pilote"
+       ],
+       "explanation": "Un processus est un programme en cours d'exécution, avec son propre espace mémoire et son état, contrairement au fichier du programme sur disque."
+      }
+     ]
+    },
+    "ar": {
+     "title": "مفاهيم أنظمة التشغيل",
+     "description": "الجدولة والذاكرة",
+     "questions": [
+      {
+       "explanation": "الانتظار الدائري أحد شروط Coffman الأربعة: كل عملية تنتظر مورداً تحتفظ به عملية أخرى في الحلقة."
+      },
+      {
+       "explanation": "تعتمد الذاكرة الافتراضية على التصفيح (paging): تُقسَّم الذاكرة إلى صفحات مرتبطة بإطارات فعلية مع التبديل إلى القرص عند الحاجة."
+      },
+      {
+       "explanation": "الأمر ls يعرض محتوى المجلد في لينكس، بينما dir /w أمر خاص بويندوز."
+      },
+      {
+       "explanation": "العملية هي برنامج قيد التنفيذ له مساحة ذاكرة وحالة خاصة، بخلاف ملف البرنامج المخزّن على القرص."
+      }
+     ]
+    }
+   }
+  },
+  {
+   "id": "z10",
+   "title": "Machine Learning 101",
+   "description": "Supervised learning and metrics",
+   "category": "Artificial Intelligence",
+   "difficulty": "Medium",
+   "durationMin": 15,
+   "questions": [
+    {
+     "id": "q10-0",
+     "text": "Overfitting means…",
+     "points": 10,
+     "explanation": "An overfitted model memorizes training data, including noise, and performs poorly on new data.",
+     "answers": [
+      {
+       "id": "a0",
+       "text": "model is too simple",
+       "correct": false
+      },
+      {
+       "id": "a1",
+       "text": "data is missing",
+       "correct": false
+      },
+      {
+       "id": "a2",
+       "text": "model memorizes training data",
+       "correct": true
+      },
+      {
+       "id": "a3",
+       "text": "GPU failure",
+       "correct": false
+      }
+     ]
+    },
+    {
+     "id": "q10-1",
+     "text": "Which is supervised?",
+     "points": 10,
+     "explanation": "Classification learns from labelled examples, so it is supervised. Clustering, PCA and Apriori are unsupervised.",
+     "answers": [
+      {
+       "id": "a0",
+       "text": "Clustering",
+       "correct": false
+      },
+      {
+       "id": "a1",
+       "text": "PCA",
+       "correct": false
+      },
+      {
+       "id": "a2",
+       "text": "Apriori",
+       "correct": false
+      },
+      {
+       "id": "a3",
+       "text": "Classification",
+       "correct": true
+      }
+     ]
+    },
+    {
+     "id": "q10-2",
+     "text": "A neuron applies…",
+     "points": 10,
+     "explanation": "A neuron computes a weighted sum of its inputs and passes it through an activation function.",
+     "answers": [
+      {
+       "id": "a0",
+       "text": "weights and activation",
+       "correct": true
+      },
+      {
+       "id": "a1",
+       "text": "only sorting",
+       "correct": false
+      },
+      {
+       "id": "a2",
+       "text": "SQL",
+       "correct": false
+      },
+      {
+       "id": "a3",
+       "text": "hashing",
+       "correct": false
+      }
+     ]
+    },
+    {
+     "id": "q10-3",
+     "text": "Accuracy =",
+     "points": 10,
+     "explanation": "Accuracy = correct predictions / total predictions.",
+     "answers": [
+      {
+       "id": "a0",
+       "text": "TP only",
+       "correct": false
+      },
+      {
+       "id": "a1",
+       "text": "correct/total",
+       "correct": true
+      },
+      {
+       "id": "a2",
+       "text": "FP/total",
+       "correct": false
+      },
+      {
+       "id": "a3",
+       "text": "recall",
+       "correct": false
+      }
+     ]
+    }
+   ],
+   "i18n": {
+    "fr": {
+     "title": "Introduction au Machine Learning",
+     "description": "Apprentissage supervisé et métriques",
+     "questions": [
+      {
+       "text": "Le surapprentissage (overfitting) signifie que…",
+       "answers": [
+        "le modèle est trop simple",
+        "des données manquent",
+        "le modèle mémorise les données d'entraînement",
+        "le GPU est en panne"
+       ],
+       "explanation": "Un modèle en surapprentissage mémorise les données d'entraînement, bruit compris, et généralise mal aux nouvelles données."
+      },
+      {
+       "text": "Lequel relève de l'apprentissage supervisé ?",
+       "answers": [
+        "Le clustering",
+        "L'ACP (PCA)",
+        "Apriori",
+        "La classification"
+       ],
+       "explanation": "La classification apprend à partir d'exemples étiquetés : elle est supervisée. Le clustering, l'ACP et Apriori sont non supervisés."
+      },
+      {
+       "text": "Un neurone artificiel applique…",
+       "answers": [
+        "des poids et une fonction d'activation",
+        "uniquement un tri",
+        "du SQL",
+        "du hachage"
+       ],
+       "explanation": "Un neurone calcule une somme pondérée de ses entrées puis la passe dans une fonction d'activation."
+      },
+      {
+       "text": "Exactitude (accuracy) =",
+       "answers": [
+        "VP uniquement",
+        "correctes / total",
+        "FP / total",
+        "rappel"
+       ],
+       "explanation": "Exactitude = prédictions correctes / total des prédictions."
+      }
+     ]
+    },
+    "ar": {
+     "title": "مقدمة في تعلّم الآلة",
+     "description": "التعلّم الموجَّه والمقاييس",
+     "questions": [
+      {
+       "explanation": "النموذج المفرط في التعلّم يحفظ بيانات التدريب بما فيها الضوضاء ويؤدي أداءً ضعيفاً على بيانات جديدة."
+      },
+      {
+       "explanation": "التصنيف يتعلّم من أمثلة موسومة فهو موجَّه، بينما التجميع و PCA و Apriori غير موجَّهة."
+      },
+      {
+       "explanation": "يحسب العصبون مجموعاً مرجّحاً لمدخلاته ثم يمرّره عبر دالة تنشيط."
+      },
+      {
+       "explanation": "الدقة = التنبؤات الصحيحة / إجمالي التنبؤات."
+      }
+     ]
+    }
+   }
+  },
+  {
+   "id": "z11",
+   "title": "Cloud & DevOps",
+   "description": "Models, containers and CI/CD",
+   "category": "Cloud Computing",
+   "difficulty": "Mixed",
+   "durationMin": 15,
+   "questions": [
+    {
+     "id": "q11-0",
+     "text": "Docker packages apps in…",
+     "points": 10,
+     "explanation": "Docker packages an app with its dependencies into lightweight containers that run the same everywhere.",
+     "answers": [
+      {
+       "id": "a0",
+       "text": "VMs only",
+       "correct": false
+      },
+      {
+       "id": "a1",
+       "text": "spreadsheets",
+       "correct": false
+      },
+      {
+       "id": "a2",
+       "text": "drivers",
+       "correct": false
+      },
+      {
+       "id": "a3",
+       "text": "containers",
+       "correct": true
+      }
+     ]
+    },
+    {
+     "id": "q11-1",
+     "text": "SaaS example?",
+     "points": 10,
+     "explanation": "Gmail is software delivered as a service (SaaS). EC2 is IaaS; Kubernetes and Terraform are infrastructure tools.",
+     "answers": [
+      {
+       "id": "a0",
+       "text": "Gmail",
+       "correct": true
+      },
+      {
+       "id": "a1",
+       "text": "EC2",
+       "correct": false
+      },
+      {
+       "id": "a2",
+       "text": "Kubernetes",
+       "correct": false
+      },
+      {
+       "id": "a3",
+       "text": "Terraform",
+       "correct": false
+      }
+     ]
+    },
+    {
+     "id": "q11-2",
+     "text": "CI stands for…",
+     "points": 10,
+     "explanation": "CI = Continuous Integration: code changes are merged often and automatically built and tested.",
+     "answers": [
+      {
+       "id": "a0",
+       "text": "Code Inspection",
+       "correct": false
+      },
+      {
+       "id": "a1",
+       "text": "Continuous Integration",
+       "correct": true
+      },
+      {
+       "id": "a2",
+       "text": "Cloud Interface",
+       "correct": false
+      },
+      {
+       "id": "a3",
+       "text": "Core Index",
+       "correct": false
+      }
+     ]
+    },
+    {
+     "id": "q11-3",
+     "text": "Kubernetes is used to…",
+     "points": 10,
+     "explanation": "Kubernetes orchestrates containers: deployment, scaling and self-healing across a cluster.",
+     "answers": [
+      {
+       "id": "a0",
+       "text": "write SQL",
+       "correct": false
+      },
+      {
+       "id": "a1",
+       "text": "design logos",
+       "correct": false
+      },
+      {
+       "id": "a2",
+       "text": "orchestrate containers",
+       "correct": true
+      },
+      {
+       "id": "a3",
+       "text": "compile C",
+       "correct": false
+      }
+     ]
+    }
+   ],
+   "i18n": {
+    "fr": {
+     "title": "Cloud et DevOps",
+     "description": "Modèles, conteneurs et CI/CD",
+     "questions": [
+      {
+       "text": "Docker empaquette les applications dans des…",
+       "answers": [
+        "VM uniquement",
+        "feuilles de calcul",
+        "pilotes",
+        "conteneurs"
+       ],
+       "explanation": "Docker empaquette une application avec ses dépendances dans des conteneurs légers qui s'exécutent de la même façon partout."
+      },
+      {
+       "text": "Exemple de SaaS ?",
+       "explanation": "Gmail est un logiciel fourni en tant que service (SaaS). EC2 relève de l'IaaS ; Kubernetes et Terraform sont des outils d'infrastructure."
+      },
+      {
+       "text": "CI signifie…",
+       "answers": [
+        "Inspection de code",
+        "Intégration continue",
+        "Interface cloud",
+        "Index central"
+       ],
+       "explanation": "CI = Intégration Continue : les modifications sont fusionnées souvent, puis construites et testées automatiquement."
+      },
+      {
+       "text": "Kubernetes sert à…",
+       "answers": [
+        "écrire du SQL",
+        "dessiner des logos",
+        "orchestrer des conteneurs",
+        "compiler du C"
+       ],
+       "explanation": "Kubernetes orchestre les conteneurs : déploiement, mise à l'échelle et auto-réparation sur un cluster."
+      }
+     ]
+    },
+    "ar": {
+     "title": "الحوسبة السحابية و DevOps",
+     "description": "النماذج والحاويات و CI/CD",
+     "questions": [
+      {
+       "explanation": "يغلّف Docker التطبيق مع اعتماداته في حاويات خفيفة تعمل بالطريقة نفسها في كل مكان."
+      },
+      {
+       "explanation": "Gmail برنامج مقدَّم كخدمة (SaaS). أما EC2 فهو IaaS، و Kubernetes و Terraform أدوات للبنية التحتية."
+      },
+      {
+       "explanation": "CI = التكامل المستمر: تُدمج التعديلات باستمرار وتُبنى وتُختبر تلقائياً."
+      },
+      {
+       "explanation": "يُنسّق Kubernetes الحاويات: النشر والتوسيع والإصلاح الذاتي عبر عنقود من الخوادم."
+      }
+     ]
+    }
+   }
+  },
+  {
+   "id": "z12",
+   "title": "Agile & UML",
+   "description": "Methods and modeling",
+   "category": "Software Engineering",
+   "difficulty": "Easy",
+   "durationMin": 10,
+   "questions": [
+    {
+     "id": "q12-0",
+     "text": "A Scrum sprint is…",
+     "points": 10,
+     "explanation": "A sprint is a time-boxed iteration (usually 1–4 weeks) that delivers a usable increment.",
+     "answers": [
+      {
+       "id": "a0",
+       "text": "a time-boxed iteration",
+       "correct": true
+      },
+      {
+       "id": "a1",
+       "text": "a bug",
+       "correct": false
+      },
+      {
+       "id": "a2",
+       "text": "a database",
+       "correct": false
+      },
+      {
+       "id": "a3",
+       "text": "a diagram",
+       "correct": false
+      }
+     ]
+    },
+    {
+     "id": "q12-1",
+     "text": "UML class diagrams show…",
+     "points": 10,
+     "explanation": "Class diagrams show the static structure: classes, attributes, methods and relationships.",
+     "answers": [
+      {
+       "id": "a0",
+       "text": "timing only",
+       "correct": false
+      },
+      {
+       "id": "a1",
+       "text": "structure",
+       "correct": true
+      },
+      {
+       "id": "a2",
+       "text": "network cables",
+       "correct": false
+      },
+      {
+       "id": "a3",
+       "text": "budgets",
+       "correct": false
+      }
+     ]
+    },
+    {
+     "id": "q12-2",
+     "text": "Singleton ensures…",
+     "points": 10,
+     "explanation": "Singleton guarantees a single instance of a class and a global access point to it.",
+     "answers": [
+      {
+       "id": "a0",
+       "text": "many instances",
+       "correct": false
+      },
+      {
+       "id": "a1",
+       "text": "no instances",
+       "correct": false
+      },
+      {
+       "id": "a2",
+       "text": "one instance",
+       "correct": true
+      },
+      {
+       "id": "a3",
+       "text": "a copy",
+       "correct": false
+      }
+     ]
+    },
+    {
+     "id": "q12-3",
+     "text": "Git command to save changes locally?",
+     "points": 10,
+     "explanation": "git commit records changes in the local repository; push sends them to the remote.",
+     "answers": [
+      {
+       "id": "a0",
+       "text": "push",
+       "correct": false
+      },
+      {
+       "id": "a1",
+       "text": "clone",
+       "correct": false
+      },
+      {
+       "id": "a2",
+       "text": "fetch",
+       "correct": false
+      },
+      {
+       "id": "a3",
+       "text": "commit",
+       "correct": true
+      }
+     ]
+    }
+   ],
+   "i18n": {
+    "fr": {
+     "title": "Agile et UML",
+     "description": "Méthodes et modélisation",
+     "questions": [
+      {
+       "text": "Un sprint Scrum est…",
+       "answers": [
+        "une itération à durée fixe",
+        "un bug",
+        "une base de données",
+        "un diagramme"
+       ],
+       "explanation": "Un sprint est une itération à durée fixe (généralement 1 à 4 semaines) qui livre un incrément utilisable."
+      },
+      {
+       "text": "Les diagrammes de classes UML montrent…",
+       "answers": [
+        "uniquement le temps",
+        "la structure",
+        "les câbles réseau",
+        "les budgets"
+       ],
+       "explanation": "Les diagrammes de classes montrent la structure statique : classes, attributs, méthodes et relations."
+      },
+      {
+       "text": "Le patron Singleton garantit…",
+       "answers": [
+        "plusieurs instances",
+        "aucune instance",
+        "une seule instance",
+        "une copie"
+       ],
+       "explanation": "Singleton garantit une instance unique d'une classe et un point d'accès global à celle-ci."
+      },
+      {
+       "text": "Quelle commande Git enregistre les changements localement ?",
+       "answers": [
+        "push",
+        "clone",
+        "fetch",
+        "commit"
+       ],
+       "explanation": "git commit enregistre les changements dans le dépôt local ; push les envoie au dépôt distant."
+      }
+     ]
+    },
+    "ar": {
+     "title": "المنهجية الرشيقة و UML",
+     "description": "المنهجيات والنمذجة",
+     "questions": [
+      {
+       "explanation": "السبرنت دورة زمنية محددة (عادة من أسبوع إلى 4 أسابيع) تنتج جزءاً قابلاً للاستخدام من المنتج."
+      },
+      {
+       "explanation": "تعرض مخططات الأصناف البنية الثابتة: الأصناف والخصائص والدوال والعلاقات."
+      },
+      {
+       "explanation": "يضمن نمط Singleton وجود نسخة واحدة من الصنف ونقطة وصول عامة إليها."
+      },
+      {
+       "explanation": "الأمر git commit يسجّل التعديلات في المستودع المحلي، بينما push يرسلها إلى المستودع البعيد."
+      }
+     ]
+    }
+   }
+  },
+  {
+   "id": "z-geo",
+   "title": "Campus Network Lab (location-restricted)",
+   "description": "Only available within 1500 km of Rabat – demonstrates the geolocation check",
+   "category": "Networks",
+   "difficulty": "Medium",
+   "durationMin": 10,
+   "requiresLocation": true,
+   "area": {
+    "lat": 34.02,
+    "lng": -6.84,
+    "radiusKm": 1500
+   },
+   "questions": [
+    {
+     "id": "zg-0",
+     "text": "Which device connects different networks?",
+     "points": 10,
+     "answers": [
+      {
+       "id": "a0",
+       "text": "Router",
+       "correct": true
+      },
+      {
+       "id": "a1",
+       "text": "Hub",
+       "correct": false
+      },
+      {
+       "id": "a2",
+       "text": "Repeater",
+       "correct": false
+      },
+      {
+       "id": "a3",
+       "text": "Modem only",
+       "correct": false
+      }
+     ],
+     "explanation": "A router connects different networks and forwards packets between them using IP addresses."
+    },
+    {
+     "id": "zg-1",
+     "text": "What does DHCP provide?",
+     "points": 10,
+     "answers": [
+      {
+       "id": "a0",
+       "text": "IP addresses",
+       "correct": true
+      },
+      {
+       "id": "a1",
+       "text": "Domain names",
+       "correct": false
+      },
+      {
+       "id": "a2",
+       "text": "Encryption",
+       "correct": false
+      },
+      {
+       "id": "a3",
+       "text": "Email",
+       "correct": false
+      }
+     ],
+     "explanation": "DHCP automatically assigns IP addresses (and other settings) to devices on a network."
+    }
+   ],
+   "i18n": {
+    "fr": {
+     "title": "Labo réseau du campus (accès limité par localisation)",
+     "description": "Disponible uniquement à moins de 1500 km de Rabat – démontre la vérification de géolocalisation",
+     "questions": [
+      {
+       "text": "Quel équipement relie des réseaux différents ?",
+       "answers": [
+        "Routeur",
+        "Concentrateur (hub)",
+        "Répéteur",
+        "Modem uniquement"
+       ],
+       "explanation": "Un routeur relie des réseaux différents et transmet les paquets entre eux grâce aux adresses IP."
+      },
+      {
+       "text": "Que fournit DHCP ?",
+       "answers": [
+        "Des adresses IP",
+        "Des noms de domaine",
+        "Du chiffrement",
+        "Du courrier"
+       ],
+       "explanation": "DHCP attribue automatiquement des adresses IP (et d'autres paramètres) aux appareils d'un réseau."
+      }
+     ]
+    },
+    "ar": {
+     "title": "مختبر شبكات الحرم الجامعي (مقيّد بالموقع)",
+     "description": "متاح فقط ضمن 1500 كم من الرباط – يوضح التحقق من الموقع الجغرافي",
+     "questions": [
+      {
+       "explanation": "الموجّه (Router) يربط شبكات مختلفة ويمرّر الحزم بينها اعتماداً على عناوين IP."
+      },
+      {
+       "explanation": "يمنح DHCP عناوين IP (وإعدادات أخرى) تلقائياً للأجهزة في الشبكة."
+      }
+     ]
+    }
+   }
+  }
+ ]
+}
