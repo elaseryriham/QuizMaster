@@ -1,0 +1,5 @@
+.two{display:grid;grid-template-columns:repeat(auto-fit,minmax(300px,1fr));gap:1rem;margin-top:1rem}p{color:var(--muted)}.note{font-size:.9rem}
+.seg{display:flex;flex-wrap:wrap;gap:.4rem;button{padding:.5rem .9rem;border-radius:10px;border:1.5px solid var(--border);background:var(--card);color:var(--text);cursor:pointer;font:inherit;&.on{background:var(--primary);border-color:var(--primary);color:#fff}}}
+.field{margin-bottom:.8rem;label{display:block;font-weight:600;margin-bottom:.35rem}}
+.lst{max-height:260px;overflow:auto;border:1px solid var(--border);border-radius:12px;padding:.4rem;margin:.5rem 0 1rem}
+.ck{display:flex;gap:.6rem;align-items:flex-start;padding:.45rem .5rem;cursor:pointer;color:var(--text);small{color:var(--muted)}&.all{font-weight:700}input{margin-top:.2rem}}

@@ -1,0 +1,24 @@
+<h1>📦 {{'nav.import'|t}}</h1>
+<div class="two">
+<div class="card"><h3>⬇ {{'export'|t}}</h3>
+ <div class="field"><label>{{'exp.format'|t}}</label><div class="seg">
+  @for(f of ['json','pdf','word'];track f){<button type="button" [class.on]="format()===f" (click)="format.set($any(f))">{{f==='json'?'JSON':f==='pdf'?'PDF':'Word'}}</button>}</div></div>
+ <div class="field"><label>{{'exp.scope'|t}}</label><div class="seg">
+  <button type="button" [class.on]="scope()==='all'" (click)="setScope('all')">{{'exp.scope.all'|t}}</button>
+  <button type="button" [class.on]="scope()==='played'" (click)="setScope('played')">{{'exp.scope.played'|t}}</button>
+  <button type="button" [class.on]="scope()==='mine'" (click)="setScope('mine')">{{'exp.scope.mine'|t}}</button></div></div>
+ @if(list().length){<label class="ck all"><input type="checkbox" [checked]="allSelected()" (change)="toggleAll()"> {{'select.all'|t}} ({{chosen().length}}/{{list().length}})</label>
+  <div class="lst">@for(q of list();track q.id){<label class="ck"><input type="checkbox" [checked]="selected().has(q.id)" (change)="toggle(q.id)"> <span>{{q.title}}<small> · {{q.questions.length}} {{'questions'|t}}</small></span></label>}</div>}
+ @else{<p class="note">{{(scope()==='played'?'exp.empty.played':'exp.empty.mine')|t}}</p>}
+ <button class="btn" [disabled]="!chosen().length" (click)="export()">⬇ {{'export'|t}} ({{chosen().length}})</button>
+ @if(format()==='pdf'){<p class="note">ℹ {{'exp.pdf.note'|t}}</p>}
+</div>
+<div class="card"><h3>⬆ {{'import'|t}}</h3><p class="note">{{'imp.formats'|t}}</p>
+ <label class="btn">{{'imp.choose'|t}}<input type="file" accept=".json,.pdf,.docx,.doc,.txt,.md,application/json,application/pdf" (change)="onFile($event)" hidden></label>
+ @if(busy()){<p>⏳ {{'imp.reading'|t}}</p>}
+ @if(found().length){<p class="note">📄 {{fileName()}} — {{'imp.found'|t:{n:found().length} }}@if(skipped()){ · ⚠ {{'imp.skipped'|t:{n:skipped()} }}}</p>
+  <label class="ck all"><input type="checkbox" [checked]="allPicked()" (change)="toggleAllPick()"> {{'select.all'|t}} ({{pick().size}}/{{found().length}})</label>
+  <div class="lst">@for(q of found();track q.id){<label class="ck"><input type="checkbox" [checked]="pick().has(q.id)" (change)="togglePick(q.id)"> <span>{{q.title}}<small> · {{q.questions.length}} {{'questions'|t}} · {{'cat.'+q.category|t}}</small></span></label>}</div>
+  <button class="btn" [disabled]="!pick().size" (click)="doImport()">⬆ {{'imp.go'|t}} ({{pick().size}})</button>}
+ <p class="note">ℹ {{'imp.rule'|t}}</p>
+</div></div>
