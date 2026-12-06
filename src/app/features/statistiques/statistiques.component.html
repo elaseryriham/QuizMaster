@@ -1,0 +1,10 @@
+<h1>📊 {{'nav.stats'|t}}</h1>
+@if(!mine().length){<div class="card empty">📭 {{'noresult'|t}}<br><a class="btn" routerLink="/catalogue">{{'start'|t}}</a></div>}
+<div class="grid"><div class="card s"><small>{{'completed'|t}}</small><b>{{mine().length}}</b></div><div class="card s"><small>{{'avg'|t}}</small><b>{{rs.average()}}%</b></div><div class="card s"><small>{{'bestscore'|t}}</small><b>{{best()}}%</b></div><div class="card s"><small>{{'timespent'|t}}</small><b>{{time()}} min</b></div></div>
+<div class="two"><div class="card"><h3>{{'progress'|t}}</h3>
+ <svg viewBox="-10 -10 320 120" class="ch"><line x1="0" y1="50" x2="300" y2="50" class="gl"/><polyline [attr.points]="line()" class="ln"/>@for(p of series();track $index){<circle [attr.cx]="series().length>1?$index*(300/(series().length-1)):150" [attr.cy]="100-p" r="4"/>}</svg></div>
+ <div class="card c"><h3>{{'correct'|t}} / {{'incorrect'|t}}</h3><svg viewBox="0 0 100 100" width="150"><circle cx="50" cy="50" r="40" fill="none" stroke="var(--danger)" stroke-width="14"/><circle cx="50" cy="50" r="40" fill="none" stroke="var(--ok)" stroke-width="14" [attr.stroke-dasharray]="dash()+' 251.3'" transform="rotate(-90 50 50)"/></svg><p>✅ {{ok()}} · ❌ {{ko()}}</p></div></div>
+<div class="card"><h3>{{'bycat'|t}}</h3>@for(c of byCat();track c.name){<div class="br"><span>{{'cat.'+c.name|t}}</span><div class="bar"><i [style.width.%]="c.avg"></i></div><b>{{c.avg}}%</b></div>}@empty{—}</div>
+<h2>🌍 {{'global'|t}}</h2>
+<div class="grid"><div class="card s"><small>{{'users'|t}}</small><b>{{a.users().length}}</b></div><div class="card s"><small>{{'quizzes'|t}}</small><b>{{qs.quizzes().length}}</b></div><div class="card s"><small>{{'attempts'|t}}</small><b>{{attempts()}}</b></div><div class="card s"><small>{{'platavg'|t}}</small><b>{{platformAvg()}}%</b></div></div>
+<div class="card"><h3>🔥 {{'popular'|t}}</h3>@for(p of popular();track p.id){<div class="br"><span>{{p.title}}</span><b>{{p.n}}</b></div>}@empty{—}</div>
