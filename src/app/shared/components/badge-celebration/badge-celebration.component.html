@@ -1,0 +1,13 @@
+@for(id of current();track id){
+<div class="ov" role="dialog" aria-modal="true" aria-labelledby="bc-t" (keydown.escape)="close()">
+ <div class="conf" aria-hidden="true">@for(c of confetti;track $index){<i [style.left.%]="c.l" [style.animation-delay.s]="c.d" [style.animation-duration.s]="c.t" [style.width.px]="c.w" [style.height.px]="c.w*1.6" [style.background]="c.c" [class.rd]="c.r"></i>}</div>
+ <div class="box card">
+  @for(s of stars;track $index){<span class="star" aria-hidden="true" [style.left.%]="s.x" [style.top.%]="s.y" [style.font-size.rem]="s.s*1.4" [style.animation-delay.s]="s.d">✦</span>}
+  <div class="medal" aria-hidden="true"><span class="ring"></span><span class="ico">{{icon(id)}}</span></div>
+  <h2 id="bc-t"><span class="t1">{{'badge.cele.title'|t}}</span> {{'badge.cele.sub'|t}}</h2>
+  <p class="nm">{{g.name(id)}}</p>
+  <p class="ds">{{g.desc(id)}}</p>
+  @if(more()>0){<p class="mr">+{{more()}}</p>}
+  <button #ok type="button" class="btn big" (click)="close()">{{'badge.cele.ok'|t}}</button>
+ </div>
+</div>}
