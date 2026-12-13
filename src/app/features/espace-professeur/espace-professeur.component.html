@@ -1,0 +1,15 @@
+<h1>🧑‍🏫 {{'prof.title'|t}}</h1>
+<p class="note">{{'prof.intro'|t}}</p>
+<div class="grid">
+ <div class="card s"><small>{{'prof.students'|t}}</small><b>{{total()}}</b></div>
+ <div class="card s"><small>{{'prof.active'|t}}</small><b>{{active()}}</b></div>
+ <div class="card s"><small>{{'attempts'|t}}</small><b>{{attempts()}}</b></div>
+ <div class="card s"><small>{{'avg'|t}}</small><b>{{globalAvg()}}%</b></div>
+</div>
+<div class="bar card"><input [ngModel]="search()" (ngModelChange)="search.set($event)" [placeholder]="'prof.search'|t">
+ <select [ngModel]="sort()" (ngModelChange)="sort.set($event)"><option value="name">{{'prof.sort.name'|t}}</option><option value="avg">{{'prof.sort.avg'|t}}</option><option value="quizzes">{{'prof.sort.quizzes'|t}}</option><option value="recent">{{'prof.sort.recent'|t}}</option></select></div>
+@if(list().length){<div class="card tbl"><table><thead><tr><th>{{'lb.name'|t}}</th><th>{{'idlabel'|t}}</th><th>{{'email'|t}}</th><th>{{'prof.quizzes'|t}}</th><th>{{'avg'|t}}</th><th>XP</th><th>{{'prof.lastaccess'|t}}</th></tr></thead><tbody>
+ @for(r of list();track r.u.id){<tr><td><a class="who" [routerLink]="['/espace-professeur',r.u.id]"><span class="av">{{initials(r.u)}}</span><b>{{fullName(r.u)}}</b></a></td><td>{{r.u.apogee}}</td><td>{{r.u.email}}</td><td>{{r.count}}</td>
+  <td>@if(r.avg!==null){<span class="pc" [class.g]="r.avg>=50">{{r.avg}}%</span>}@else{—}</td><td>{{r.u.xp}}</td><td>{{r.u.lastAccess?(r.u.lastAccess|date:'dd/MM/yyyy HH:mm'):'—'}}</td></tr>}</tbody></table></div>}
+@else{<div class="card empty">👥 <h3>{{'prof.empty'|t}}</h3><p>{{'prof.empty.hint'|t}}</p></div>}
+<p class="note">ℹ {{'prof.local'|t}}</p>

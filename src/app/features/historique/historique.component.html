@@ -1,0 +1,9 @@
+<h1>🕘 {{'nav.history'|t}}</h1>
+<div class="bar card"><input [ngModel]="search()" (ngModelChange)="search.set($event)" [placeholder]="'search'|t">
+<select [ngModel]="min()" (ngModelChange)="min.set(+$event)"><option [ngValue]="0">{{'all'|t}}</option><option [ngValue]="50">≥ 50%</option><option [ngValue]="80">≥ 80%</option></select>
+@if(rs.mine().length){<button class="btn del" (click)="ask.set('all')">🗑 {{'hist.clearall'|t}}</button>}</div>
+@for(r of list();track r.id){<div class="card r"><a class="lk" [routerLink]="['/resultats',r.id]"><div><b>{{title(r.quizId)}}</b><small>{{r.date.slice(0,16).replace('T',' ')}}</small></div><span class="pc" [class.g]="r.percent>=50">{{r.percent}}%</span><span>+{{r.xpEarned}} XP</span></a>
+ <button class="rm" (click)="ask.set(r.id)" [attr.aria-label]="'delete'|t" [attr.title]="'delete'|t">🗑</button></div>}
+@empty{<div class="card empty">📭 {{'noresult'|t}}<br><a class="btn" routerLink="/catalogue">{{'start'|t}}</a></div>}
+@if(ask()){<div class="ov"><div class="card"><h3>{{(ask()==='all'?'hist.confirm.all':'hist.confirm.one')|t}}</h3><p class="note">{{'irreversible'|t}}</p>
+ <button class="btn ghost" (click)="ask.set(null)">{{'cancel'|t}}</button> <button class="btn del" (click)="confirm()">{{'delete'|t}}</button></div></div>}

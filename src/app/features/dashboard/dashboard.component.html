@@ -1,0 +1,11 @@
+<h1>{{'welcome'|t}}, {{a.user()?.firstName}} 👋</h1>
+<div class="grid">
+ <div class="card stat"><small>XP</small><strong>{{a.user()?.xp}}</strong></div>
+ <div class="card stat"><small>{{'level'|t}}</small><strong>{{a.level()}}</strong></div>
+ <div class="card stat"><small>{{'rank'|t}}</small><strong>#{{rs.rank()||'—'}}</strong></div>
+ <div class="card stat"><small>🔥 {{'streak'|t}}</small><strong>{{a.user()?.streak}}</strong></div>
+</div>
+<div class="grid"><div class="card stat"><small>{{'completed'|t}}</small><strong>{{rs.mine().length}}</strong></div><div class="card stat"><small>{{'avg'|t}}</small><strong>{{rs.average()}}%</strong></div></div>
+<div class="card"><small>{{'level'|t}} {{a.level()}} → {{a.level()+1}}</small><div class="bar"><i [style.width.%]="a.levelProgress()"></i></div></div>
+
+<h3>{{'recent'|t}}</h3>@for(r of rs.mine().slice(0,5);track r.id){<a class="card row" [routerLink]="['/resultats',r.id]">{{r.percent}}% · +{{r.xpEarned}} XP · {{r.date.slice(0,10)}}</a>}@empty{<a class="btn" routerLink="/catalogue">{{'start'|t}}</a>}

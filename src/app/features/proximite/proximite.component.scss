@@ -1,0 +1,21 @@
+<header><h1>{{'nav.nearby'|t}}</h1><p class="muted">{{'near.desc'|t}}</p></header>
+<section class="card bar">
+ <button type="button" class="btn" (click)="locate()" [disabled]="loading()">📍 {{(loading()?'near.loading':'near.find')|t}}</button>
+ <input #s type="search" list="cities" [placeholder]="'near.search'|t" [attr.aria-label]="'near.search'|t" (keyup.enter)="search(s.value)" (change)="search(s.value)">
+ <datalist id="cities">@for(c of cities;track c.id){<option [value]="name(c)"></option>}</datalist>
+ <select [attr.aria-label]="'near.radius'|t" [disabled]="!origin()" (change)="radius.set(+$any($event.target).value)">
+  <option value="0">{{'near.all'|t}}</option>@for(r of radii;track r){<option [value]="r">≤ {{r}} km</option>}
+ </select>
+ <small class="muted">🔒 {{'near.privacy'|t}}</small>
+</section>
+@if(error()){<p class="card error" role="alert">{{error()|t}}</p>}
+<div class="grid">
+ <div #map class="map" dir="ltr"></div>
+ <div class="list">
+  @for(i of items();track i.q.id){<article class="card">
+   <h3>{{i.q.title}}</h3><p class="muted">{{i.q.category|t}} · {{i.q.difficulty|t}}</p>
+   <p>@if(i.city){📍 {{name(i.city)}}} @if(i.km!==null){<b> · {{i.km.toFixed(i.km<10?1:0)}} km</b>}</p>
+   <div class="actions"><a class="btn" [routerLink]="['/quiz',i.q.id]">{{'start'|t}}</a><button type="button" class="btn ghost" (click)="focus(i)">{{'near.map'|t}}</button></div>
+  </article>}@empty{<p class="card">{{'near.empty'|t}}</p>}
+ </div>
+</div>

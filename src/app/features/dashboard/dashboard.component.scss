@@ -1,0 +1,4 @@
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(180px,1fr));gap:1rem;margin:1.5rem 0}
+.stat{display:flex;flex-direction:column;gap:.3rem;transition:transform .2s;&:hover{transform:translateY(-4px)}small{color:var(--muted)}strong{font-size:2rem}}
+.bar{height:12px;background:var(--border);border-radius:99px;margin-top:.7rem;overflow:hidden;i{display:block;height:100%;background:var(--grad);border-radius:99px;transition:width .8s}}
+.row{display:block;margin:.5rem 0}

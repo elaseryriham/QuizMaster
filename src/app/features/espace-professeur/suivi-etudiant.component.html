@@ -1,0 +1,18 @@
+<a class="btn ghost back" routerLink="/espace-professeur">← {{'prof.back'|t}}</a>
+@if(u(); as s){
+<div class="card head"><div class="av">@if(s.avatar){<img [src]="s.avatar" alt="">}@else{{{initials(s)}}}</div>
+ <div class="who"><h2>{{fullName(s)}}</h2><small>{{'idlabel'|t}} : <b>{{s.apogee}}</b> · {{s.email}}</small>
+  <small>{{'prof.since'|t}} {{s.createdAt|date:'dd/MM/yyyy'}} · {{'prof.lastaccess'|t}} : {{s.lastAccess?(s.lastAccess|date:'dd/MM/yyyy HH:mm'):'—'}}</small>
+  <div class="bar"><i [style.width.%]="(s.xp%500)/5"></i></div><small>{{'level'|t}} {{level(s.xp)}} · {{s.xp}} XP · 🔥 {{s.streak}}</small></div></div>
+<div class="grid"><div class="card st"><small>{{'completed'|t}}</small><b>{{count()}}</b></div><div class="card st"><small>{{'avg'|t}}</small><b>{{avg()}}%</b></div><div class="card st"><small>{{'bestscore'|t}}</small><b>{{best()}}%</b></div><div class="card st"><small>{{'timespent'|t}}</small><b>{{minutes()}} min</b></div><div class="card st"><small>{{'rank'|t}}</small><b>#{{rank()||'—'}}</b></div></div>
+@if(count()){
+<div class="two"><div class="card"><h3>{{'progress'|t}}</h3><svg viewBox="-10 -10 320 120" class="ch"><line x1="0" y1="50" x2="300" y2="50" class="gl"/><polyline [attr.points]="line()" class="ln"/>@for(p of series();track $index){<circle [attr.cx]="series().length>1?$index*(300/(series().length-1)):150" [attr.cy]="100-p" r="4"/>}</svg></div>
+ <div class="card"><h3>{{'bycat'|t}}</h3>@for(c of byCat();track c.name){<div class="br"><span>{{'cat.'+c.name|t}}</span><div class="bar"><i [style.width.%]="c.avg"></i></div><b>{{c.avg}}%</b></div>}</div></div>
+<h2>📝 {{'prof.work'|t}}</h2>
+@for(r of results();track r.id){<div class="card res"><button type="button" class="rh" (click)="toggle(r.id)" [attr.aria-expanded]="open()===r.id">
+  <div><b>{{title(r.quizId)}}</b><small>@if(category(r.quizId)){{{'cat.'+category(r.quizId)|t}} · }{{r.date|date:'dd/MM/yyyy HH:mm'}}</small></div>
+  <span>{{correct(r)}}/{{r.answers.length}}</span><span class="pc" [class.g]="r.percent>=50">{{r.percent}}%</span><span>⏱ {{r.timeSec}}s</span><span class="ch2">{{open()===r.id?'▲':'▼'}}</span></button>
+ @if(open()===r.id){<div class="dt">@if(hasQuiz(r.quizId)){@for(d of detail(r);track d.n){<div class="q" [class.ok]="d.ok" [class.ko]="!d.ok"><b>{{d.n}}. {{d.text}}</b>
+   <p>{{'yourans'|t}}: {{d.cheated?'⚠ '+('warn.tab'|t):(d.given??'—')}}</p>@if(!d.ok){<p>✔ {{'goodans'|t}}: {{d.good}}</p>}</div>}}@else{<p class="note">{{'res.deleted'|t}}</p>}</div>}</div>}
+}@else{<div class="card empty">📭 {{'prof.noresult'|t}}</div>}
+}@else{<div class="card empty">🔍 {{'prof.notfound'|t}}</div>}

@@ -1,0 +1,3 @@
+export interface City{id:string;fr:string;en:string;ar:string;lat:number;lng:number}
+const c=(id:string,fr:string,en:string,ar:string,lat:number,lng:number):City=>({id,fr,en,ar,lat,lng});
+export const CITIES:City[]=[c('tetouan','Tétouan','Tetouan','تطوان',35.5785,-5.3684),c('tanger','Tanger','Tangier','طنجة',35.7595,-5.834),c('rabat','Rabat','Rabat','الرباط',34.0209,-6.8416),c('casablanca','Casablanca','Casablanca','الدار البيضاء',33.5731,-7.5898),c('fes','Fès','Fez','فاس',34.0181,-5.0078),c('marrakech','Marrakech','Marrakesh','مراكش',31.6295,-7.9811),c('agadir','Agadir','Agadir','أكادير',30.4278,-9.5981),c('oujda','Oujda','Oujda','وجدة',34.6814,-1.9086)];
