@@ -1,0 +1,12 @@
+<h1>🎓 {{'student.title'|t}}</h1>
+<p class="intro">{{'student.intro'|t}}</p>
+<form [formGroup]="f" (ngSubmit)="submit()">
+ <div class="row"><div class="field"><label>{{'last'|t}}</label><input formControlName="lastName" autocomplete="family-name" [class.invalid]="bad('lastName')">@if(bad('lastName')){<span class="err">{{'err.required'|t}}</span>}</div>
+ <div class="field"><label>{{'first'|t}}</label><input formControlName="firstName" autocomplete="given-name" [class.invalid]="bad('firstName')">@if(bad('firstName')){<span class="err">{{'err.required'|t}}</span>}</div></div>
+ <div class="field"><label>{{'email'|t}}</label><input formControlName="email" type="email" autocomplete="email" [class.invalid]="bad('email')">@if(bad('email')){<span class="err">{{'err.email'|t}}</span>}</div>
+ <div class="field"><label>{{'idlabel'|t}}</label><input formControlName="studentId" autocomplete="off" [class.invalid]="bad('studentId')">@if(bad('studentId')){<span class="err">{{'student.err.id'|t}}</span>}</div>
+ @if(error(); as e){<p class="err" role="alert">{{e|t}}</p>}
+ <button class="btn full" type="submit">{{'land.student.cta'|t}} →</button>
+</form>
+<p class="links">{{'student.prof'|t}} <a routerLink="/connexion"><b>{{'login'|t}}</b></a></p>
+<p class="links"><a routerLink="/">← {{'back.home'|t}}</a></p>

@@ -1,0 +1,15 @@
+<h1>{{'register'|t}} <small class="role">👩‍🏫 {{'role.professor'|t}}</small></h1>
+@if(step()===1){
+<form [formGroup]="f" (ngSubmit)="submit()">
+ <div class="field"><label>{{'fullname'|t}}</label><input qmNoPaste formControlName="fullName" autocomplete="name" [class.invalid]="bad('fullName')">@if(bad('fullName')){<span class="err">{{'err.fullname'|t}}</span>}</div>
+ <div class="field"><label>{{'email'|t}}</label><input qmNoPaste formControlName="email" type="email" autocomplete="email" [class.invalid]="bad('email')">@if(bad('email')){<span class="err">{{(has('email','taken')?'err.taken':'err.email')|t}}</span>}</div>
+ <div class="field"><label>{{'password'|t}}</label><qm-password-field [control]="f.controls.password" [invalid]="bad('password')" autocomplete="new-password"/>@if(bad('password')){<span class="err">{{'err.weak'|t}}</span>}</div>
+ <div class="field"><label>{{'confirm'|t}}</label><qm-password-field [control]="f.controls.confirm" [invalid]="f.touched&&f.hasError('mismatch')" autocomplete="new-password"/>@if(f.touched&&f.hasError('mismatch')){<span class="err">{{'err.mismatch'|t}}</span>}</div>
+ @if(otp.status()==='down'){<p class="err" role="alert">⚠ {{'otp.down'|t}}</p>}@else if(otp.status()&&!otp.ready()){<p class="err" role="alert">⚠ {{'otp.err.unavailable'|t}}</p>}@else{<p class="note">✉️ {{'otp.note'|t}}</p>}
+ @if(sendError(); as e){<p class="err" role="alert">{{e.k|t:e.p}}</p>}
+ <button class="btn full" type="submit" [disabled]="busy()||!otp.ready()">{{busy()?('otp.sending'|t):('forgot.send'|t)}}</button>
+</form>
+<p class="links">{{'has.account'|t}} <a routerLink="/connexion">{{'login'|t}}</a></p>
+}@else{
+<qm-otp-code purpose="signup" (verified)="onVerified()" (back)="back()"/>
+}

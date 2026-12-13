@@ -1,0 +1,54 @@
+<header class="top"><a class="brand" routerLink="/" aria-label="QuizMaster"><qm-logo-mark [size]="38"/><span>QuizMaster</span></a>
+ <nav class="menu" aria-label="Sections"><a href="#espaces">{{'land.nav.spaces'|t}}</a><a href="#fonctions">{{'land.nav.features'|t}}</a><a href="#essai">{{'land.nav.try'|t}}</a></nav>
+ <div class="acts"><qm-language-selector/><button class="ico" (click)="theme.toggle()" aria-label="theme">{{theme.theme()==='light'?'🌙':'☀️'}}</button>
+  @if(auth.isLoggedIn()){<a class="btn" routerLink="/dashboard">{{'nav.dashboard'|t}}</a>}
+  @else{<span class="prof-btns" [attr.title]="'land.prof.badge'|t"><a class="btn ghost" routerLink="/connexion">{{'login'|t}}</a><a class="btn ghost" routerLink="/inscription">{{'register'|t}}</a></span>
+   <a class="btn student" routerLink="/acces-etudiant">{{'land.student.cta'|t}}</a>}</div></header>
+
+<section class="hero">
+ <div class="txt">
+  <span class="eyebrow"><i></i>{{'app.tagline'|t}}</span>
+  <h1>{{'hero.title'|t}}</h1>
+  <p class="lead">{{'hero.sub'|t}}</p>
+  <div class="cta">@if(auth.isLoggedIn()){<a class="btn big" routerLink="/dashboard">{{'nav.dashboard'|t}} →</a>}@else{<a class="btn big" routerLink="/acces-etudiant">{{'land.student.cta'|t}} →</a><a class="btn ghost big" href="#espaces">{{'land.prof.title'|t}}</a>}</div>
+  <ul class="checks">@for(c of checks;track c){<li><span>✓</span>{{'land.check'+c|t}}</li>}</ul>
+ </div>
+ <div class="art" aria-hidden="true">
+  <div class="disc"></div>
+  <svg class="orbit" viewBox="0 0 400 400"><circle cx="200" cy="200" r="190" fill="none" stroke="currentColor" stroke-width="1.5" stroke-dasharray="3 11" stroke-linecap="round"/><circle cx="200" cy="200" r="140" fill="none" stroke="currentColor" stroke-width="1" opacity=".5"/></svg>
+  <div class="core"><qm-logo-mark size="100%"/></div>
+  <div class="chip qz"><span class="r"><b>A</b></span><span class="r on"><b>B</b><em>✓</em></span><span class="r"><b>C</b></span></div>
+  <div class="chip sc"><svg viewBox="0 0 44 44"><circle cx="22" cy="22" r="18" fill="none" stroke="currentColor" stroke-opacity=".15" stroke-width="5"/><circle cx="22" cy="22" r="18" fill="none" stroke="url(#qm-ring)" stroke-width="5" stroke-linecap="round" stroke-dasharray="104 113" transform="rotate(-90 22 22)"/><defs><linearGradient id="qm-ring" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#2563eb"/><stop offset="1" stop-color="#38bdf8"/></linearGradient></defs></svg><b>92%</b></div>
+  <div class="chip xp"><span>⚡</span><b>+120 XP</b></div>
+  <div class="chip pod"><svg viewBox="0 0 48 40"><rect x="2" y="22" width="12" height="16" rx="3" fill="#93c5fd"/><rect x="18" y="10" width="12" height="28" rx="3" fill="#2563eb"/><rect x="34" y="27" width="12" height="11" rx="3" fill="#bfdbfe"/><path d="M24 1l1.6 3.6 3.9.4-2.9 2.6.8 3.8L24 9.4l-3.4 2 .8-3.8-2.9-2.6 3.9-.4z" fill="#f59e0b"/></svg></div>
+  <span class="sp s1">✦</span><span class="sp s2">✦</span><span class="sp s3">✦</span>
+ </div>
+</section>
+
+<section class="band"><ul class="stats"><li><b>{{qs.quizzes().length}}</b><span>{{'land.s.quizzes'|t}}</span></li><li><b>{{qs.categories().length}}</b><span>{{'land.s.cats'|t}}</span></li><li><b>{{g.badges.length}}</b><span>{{'land.s.badges'|t}}</span></li><li><b>3</b><span>{{'land.s.langs'|t}}</span></li></ul></section>
+
+<section class="try" id="essai"><div class="try-t"><h2>{{'land.try'|t}}</h2><p>{{'land.try.sub'|t}}</p></div>
+ <div class="demo card"><div class="dh"><span class="chip2">💻 {{'cat.Programming'|t}}</span><span class="tm">⏳ 0:24</span></div>
+  <div class="pb"><i></i></div><p class="qn">{{'question'|t}} 1 / 4</p><h3>{{'land.q'|t}}</h3>
+  <div class="opts">@for(a of ['1','2','3','4'];track a;let i=$index){<button type="button" [class.sel]="picked()===i" [attr.aria-pressed]="picked()===i" (click)="picked.set(i)"><span>{{'ABCD'[i]}}</span>{{'land.a'+a|t}}</button>}</div>
+  <p class="fb">@if(picked()===null){<span>{{'land.pick'|t}}</span>}@else{<span>✨ {{'land.preview'|t}}</span>}</p></div></section>
+
+<section class="spaces" id="espaces"><h2>{{'land.spaces'|t}}</h2><p class="sub">{{'land.spaces.sub'|t}}</p>
+ <div class="two">
+  <article class="space stu"><div class="ic">🎓</div><h3>{{'land.student.title'|t}}</h3><p>{{'land.student.d'|t}}</p>
+   <ul><li>{{'land.student.p1'|t}}</li><li>{{'land.student.p2'|t}}</li><li>{{'land.student.p3'|t}}</li></ul>
+   @if(auth.isLoggedIn()){<a class="btn big" routerLink="/dashboard">{{'nav.dashboard'|t}} →</a>}@else{<a class="btn big" routerLink="/acces-etudiant">{{'land.student.cta'|t}} →</a>}</article>
+  <article class="space pro"><span class="tag">🔒 {{'land.prof.badge'|t}}</span><div class="ic">🧑‍🏫</div><h3>{{'land.prof.title'|t}}</h3><p>{{'land.prof.d'|t}}</p>
+   <ul><li>{{'land.prof.p1'|t}}</li><li>{{'land.prof.p2'|t}}</li><li>{{'land.prof.p3'|t}}</li></ul>
+   @if(auth.isLoggedIn()){<a class="btn big ghost" routerLink="/dashboard">{{'nav.dashboard'|t}} →</a>}@else{<div class="two-btn"><a class="btn big" routerLink="/connexion">{{'login'|t}}</a><a class="btn big ghost" routerLink="/inscription">{{'register'|t}}</a></div>}</article>
+ </div></section>
+
+<section class="sec" id="fonctions"><h2>{{'land.why'|t}}</h2>
+ <div class="feat">@for(f of feats;track f.k){<article class="card"><div class="ic">{{f.i}}</div><h3>{{'land.f'+f.k|t}}</h3><p>{{'land.f'+f.k+'d'|t}}</p></article>}</div></section>
+
+<section class="sec alt"><h2>{{'land.how'|t}}</h2>
+ <ol class="steps">@for(s of steps;track s){<li class="step"><span class="n">{{s}}</span><div><h3>{{'land.step'+s|t}}</h3><p>{{'land.step'+s+'d'|t}}</p></div></li>}</ol></section>
+
+<section class="final"><h2>{{'land.final'|t}}</h2><p>{{'land.final.sub'|t}}</p>
+ @if(auth.isLoggedIn()){<a class="btn big" routerLink="/dashboard">{{'nav.dashboard'|t}} →</a>}@else{<div class="cta c"><a class="btn big" routerLink="/acces-etudiant">{{'land.student.cta'|t}} →</a><a class="btn big line" routerLink="/connexion">{{'land.prof.title'|t}}</a></div>}</section>
+<footer><span class="fb2"><qm-logo-mark [size]="22"/> QuizMaster</span> · © {{year}} · {{'app.tagline'|t}}</footer>

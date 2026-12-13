@@ -1,0 +1,4 @@
+<h1>🎖 {{'nav.rewards'|t}}</h1>
+<div class="card"><b>{{'level'|t}} {{a.level()}}</b> · {{a.user()?.xp}} XP · 🔥 {{a.user()?.streak}}<div class="bar"><i [style.width.%]="a.levelProgress()"></i></div></div>
+<p>{{a.user()?.badges?.length}} / {{g.badges.length}}</p>
+<div class="grid">@for(b of g.badges;track b.id){<div class="card b" [class.lock]="!has(b.id)"><div class="i">{{has(b.id)?b.icon:'🔒'}}</div><b>{{g.name(b.id)}}</b><small>{{g.desc(b.id)}}</small></div>}</div>

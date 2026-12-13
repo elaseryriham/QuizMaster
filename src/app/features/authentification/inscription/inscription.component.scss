@@ -1,0 +1,7 @@
+.row{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:.8rem;input{min-width:0;width:100%}}.full{width:100%}.chk{font-size:.85rem;display:block;margin-bottom:1rem}
+.links{text-align:center;color:var(--muted);a{color:var(--primary)}}
+
+p.err{color:var(--danger);font-size:.85rem;margin:.2rem 0 .8rem}
+.role{display:block;font-size:.85rem;font-weight:600;color:var(--muted);margin-top:.2rem}.hint{color:var(--muted);font-size:.78rem}
+.links{text-align:center;color:var(--muted);a{color:var(--primary);font-weight:600}}
+.note{color:var(--muted);font-size:.85rem;margin:.2rem 0 1rem}

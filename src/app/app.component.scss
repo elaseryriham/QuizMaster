@@ -1,0 +1,5 @@
+.toast{position:fixed;bottom:24px;inset-inline-end:24px;max-width:min(460px,calc(100vw - 32px));display:flex;align-items:flex-start;gap:.8rem;padding:1.1rem 1.3rem;border-radius:16px;color:#fff;background:var(--primary);box-shadow:var(--shadow);z-index:99;animation:in .3s;font-size:1.1rem;line-height:1.45;font-weight:600;
+ &.success{background:var(--ok)}&.error{background:var(--danger)}&.warning{background:#d97706}
+ .ic{font-size:1.4rem;line-height:1.2}.tx{flex:1;word-break:break-word}.cl{background:rgba(255,255,255,.2);border:0;color:#fff;border-radius:8px;cursor:pointer;padding:.15rem .5rem;font-size:1rem}}
+@media(max-width:600px){.toast{inset-inline:16px;bottom:16px;max-width:none}}
+@keyframes in{from{opacity:0;transform:translateY(16px)}}

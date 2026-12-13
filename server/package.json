@@ -1,0 +1,19 @@
+{
+  "name": "quizmaster-otp-server",
+  "version": "1.0.0",
+  "private": true,
+  "type": "module",
+  "description": "Backend OTP de QuizMaster : génération, vérification et envoi des codes OTP par e-mail (EmailJS).",
+  "engines": { "node": ">=20.6" },
+  "main": "src/server.mjs",
+  "scripts": {
+    "start": "node --env-file=.env src/server.mjs",
+    "test": "node --test \"test/*.test.mjs\""
+  },
+  "dependencies": {
+    "cors": "^2.8.5",
+    "express": "^4.21.2",
+    "express-rate-limit": "^7.5.0",
+    "helmet": "^8.0.0"
+  }
+}

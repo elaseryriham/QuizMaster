@@ -1,0 +1,6 @@
+<div class="split">
+ <aside class="hero"><a routerLink="/" class="logo"><qm-logo-mark [size]="40"/> QuizMaster</a><h2>{{'hero.title'|t}}</h2><p>{{'app.tagline'|t}}</p>
+  <div class="orbs"><span>🔬</span><span>🌍</span><span>∑</span></div></aside>
+ <main><div class="tools"><qm-language-selector/><button class="ico" (click)="theme.toggle()" aria-label="theme">{{theme.theme()==='light'?'🌙':'☀️'}}</button></div>
+  <div class="box"><router-outlet/></div></main>
+</div>

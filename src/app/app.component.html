@@ -1,0 +1,3 @@
+<router-outlet />
+<qm-badge-celebration/>
+@if(n.toast(); as t){<div class="toast" [class]="t.type" role="status" aria-live="polite"><span class="ic">{{t.type==='success'?'✅':t.type==='error'?'⛔':t.type==='warning'?'⚠️':'ℹ️'}}</span><span class="tx">{{t.message}}</span><button type="button" class="cl" (click)="n.dismissToast()" aria-label="close">✕</button></div>}
