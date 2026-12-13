@@ -1,1 +1,0 @@
-export interface QuizResult{id:string;userId:string;quizId:string;score:number;total:number;percent:number;timeSec:number;xpEarned:number;date:string;newBadges?:string[];answers:{questionId:string;answerId:string|null;correct:boolean;cheated?:boolean}[]}
